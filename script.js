@@ -48,8 +48,10 @@ const mapUrl = () => WEDDING.mapLink ||
 function toast(message) {
   const el = $("toast");
   if (!el) return;
+
   el.textContent = message;
   el.classList.add("show");
+
   window.setTimeout(() => el.classList.remove("show"), 2400);
 }
 
@@ -70,11 +72,13 @@ setText("bridePhone", WEDDING.bridePhone);
 setText("groomPhone", WEDDING.groomPhone);
 
 if ($("bridePhoneLink")) {
-  $("bridePhoneLink").href = "tel:" + WEDDING.bridePhone.replace(/[^\d+]/g, "");
+  $("bridePhoneLink").href =
+    "tel:" + WEDDING.bridePhone.replace(/[^\d+]/g, "");
 }
 
 if ($("groomPhoneLink")) {
-  $("groomPhoneLink").href = "tel:" + WEDDING.groomPhone.replace(/[^\d+]/g, "");
+  $("groomPhoneLink").href =
+    "tel:" + WEDDING.groomPhone.replace(/[^\d+]/g, "");
 }
 
 setText("fortuneVenue", `${WEDDING.venue} — ${WEDDING.address}`);
@@ -97,7 +101,8 @@ function updateLanguage(nextLanguage) {
   });
 
   if ($("languageToggle")) {
-    $("languageToggle").textContent = language === "te" ? "English" : "తెలుగు";
+    $("languageToggle").textContent =
+      language === "te" ? "English" : "తెలుగు";
   }
 
   setText(
@@ -129,12 +134,14 @@ const petalLayer = $("petalLayer");
 if (petalLayer) {
   for (let i = 0; i < 28; i++) {
     const petal = document.createElement("i");
+
     petal.className = "petal";
     petal.style.left = `${Math.random() * 100}%`;
     petal.style.animationDuration = `${9 + Math.random() * 13}s`;
     petal.style.animationDelay = `${-Math.random() * 20}s`;
     petal.style.opacity = `${0.35 + Math.random() * 0.5}`;
     petal.style.transform = `scale(${0.55 + Math.random() * 0.9})`;
+
     petalLayer.appendChild(petal);
   }
 }
@@ -157,6 +164,7 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach(el => {
     revealObserver.observe(el);
   });
+
 } else {
   document.querySelectorAll(".reveal").forEach(el => {
     el.classList.add("visible");
@@ -318,9 +326,15 @@ if ($("copyAddress")) {
 
     try {
       await navigator.clipboard.writeText(text);
-      toast(language === "te" ? "చిరునామా కాపీ అయింది" : "Address copied");
+
+      toast(language === "te"
+        ? "చిరునామా కాపీ అయింది"
+        : "Address copied");
+
     } catch {
-      toast(language === "te" ? "కాపీ చేయలేకపోయాం" : "Could not copy address");
+      toast(language === "te"
+        ? "కాపీ చేయలేకపోయాం"
+        : "Could not copy address");
     }
   });
 }
@@ -382,9 +396,15 @@ if ($("copyInviteLink")) {
   $("copyInviteLink").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      toast(language === "te" ? "ఆహ్వాన లింక్ కాపీ అయింది" : "Invitation link copied");
+
+      toast(language === "te"
+        ? "ఆహ్వాన లింక్ కాపీ అయింది"
+        : "Invitation link copied");
+
     } catch {
-      toast(language === "te" ? "లింక్ కాపీ చేయలేకపోయాం" : "Could not copy link");
+      toast(language === "te"
+        ? "లింక్ కాపీ చేయలేకపోయాం"
+        : "Could not copy link");
     }
   });
 }

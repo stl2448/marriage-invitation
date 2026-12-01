@@ -830,22 +830,21 @@ footer {
 
 .vinayaka-watermark {
   background-image: url("assets/vinayaka-background.png");
-  background-size: min(560px, 78%);
-  opacity: .10;
+  background-size: min(650px, 90%);
+  opacity: .22;
 }
 
 .jaimala-watermark {
   background-image: url("assets/couple-watermark.png");
-  background-size: min(680px, 88%);
-  opacity: .075;
+  background-size: min(780px, 95%);
+  opacity: .18;
 }
 
 .chakra-watermark {
   background-image: url("assets/chakra-background.png");
-  background-size: min(620px, 82%);
-  opacity: .08;
+  background-size: min(720px, 90%);
+  opacity: .20;
 }
-
 /* PARROT CARD DETAILS */
 .fortune-reveal.show { max-height: 520px; }
 .fortune-extra { white-space: pre-line; }

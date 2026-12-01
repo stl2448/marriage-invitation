@@ -161,38 +161,6 @@ body {
   line-height: 2;
 }
 
-.family-floats {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  margin: 34px 0;
-}
-
-.family-float {
-  width: 245px;
-  padding: 18px 16px;
-  background: #fff3d9;
-  color: var(--maroon);
-  border: 1px solid var(--gold);
-  border-radius: 48% 48% 10px 10px;
-  box-shadow: 0 12px 30px #260c1740;
-}
-
-.family-float span {
-  font-size: 1.4rem;
-  color: var(--gold);
-}
-
-.family-float h3 {
-  font-size: 1rem;
-  margin: 4px;
-}
-
-.family-float p {
-  font-size: .88rem;
-  margin: 4px;
-}
-
 .gold-cta,
 .outline-cta,
 .copy-btn,
@@ -760,14 +728,7 @@ footer {
   .topbar nav a { font-size: .75rem; }
 
   .section { padding: 75px 6%; }
-  .welcome { min-height: 760px; }
-
-  .family-floats {
-    align-items: center;
-    flex-direction: column;
-  }
-
-  .family-float { width: min(280px, 90%); }
+  .welcome { min-height: 0; }
   .couple-grid { gap: 8px; }
 
   .person-card {
@@ -970,15 +931,16 @@ footer {
   .music-player { right: 10px; bottom: 10px; }
   .music-player button { padding: 9px 12px; font-size: .75rem; }
 }
+
 /* =========================================
    WELCOME SECTION — REDUCE TOP EMPTY SPACE
    Keeps the original design unchanged
    ========================================= */
 
 .welcome {
-  min-height: 580px;
-  padding-top: 55px;
-  padding-bottom: 55px;
+  min-height: 0;
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 .welcome-inner {
@@ -990,16 +952,11 @@ footer {
 @media (max-width: 760px) {
   .welcome {
     min-height: 0;
-    padding-top: 55px;
-    padding-bottom: 55px;
+    padding-top: 35px;
+    padding-bottom: 40px;
   }
 
   .welcome h1 {
     margin-top: 12px;
-  }
-
-  .family-floats {
-    margin-top: 22px;
-    margin-bottom: 22px;
   }
 }

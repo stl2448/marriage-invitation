@@ -1201,3 +1201,45 @@ footer {
     right: -245px !important;
   }
 }
+/* FIX: Remove excessive empty space above Welcome content */
+
+.welcome {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-top: 12px !important;
+  padding-bottom: 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+/* Keep blessings near the top */
+.welcome-traditional-header {
+  margin-top: 0 !important;
+  padding-top: 5px !important;
+  margin-bottom: 8px !important;
+}
+
+/* Keep the remaining elements compact */
+.welcome-top-note {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.welcome-vinayaka-frame {
+  margin-top: 0 !important;
+  margin-bottom: 5px !important;
+}
+
+.welcome-inner {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .welcome {
+    padding-top: 8px !important;
+  }
+}

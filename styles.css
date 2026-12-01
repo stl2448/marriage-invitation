@@ -1011,25 +1011,27 @@ footer {
     background-size: 95% auto !important;
   }
 }
-/* Move decorative mandalas away from Vinayaka */
+/* Move Welcome mandalas to extreme left and right */
 .welcome .mandala-one {
-  left: -160px !important;
+  left: -210px !important;
+  right: auto !important;
   top: 20% !important;
 }
 
 .welcome .mandala-two {
-  right: -160px !important;
+  right: -210px !important;
+  left: auto !important;
   bottom: 5% !important;
 }
 
 @media (max-width: 760px) {
   .welcome .mandala-one {
-    left: -190px !important;
-    top: 25% !important;
+    left: -240px !important;
+    top: 20% !important;
   }
 
   .welcome .mandala-two {
-    right: -190px !important;
+    right: -240px !important;
     bottom: 5% !important;
   }
 }

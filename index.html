@@ -450,31 +450,89 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<!-- WEDDING BACKGROUND MUSIC -->
+  <!-- BACKGROUND WEDDING MUSIC -->
 
 <audio
   id="weddingMusic"
-  loop
   preload="auto"
+  loop
   playsinline
 >
-  <source src="assets/wedding-music.mp3" type="audio/mpeg">
-  Your browser does not support audio playback.
+  <source src="./assets/wedding-music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- FLOATING MUSIC CONTROL -->
+<!-- FLOATING MUSIC BUTTON -->
 
 <button
   id="musicToggle"
   class="music-toggle"
   type="button"
   aria-label="Play wedding music"
-  aria-pressed="false"
 >
   <span id="musicIcon">♫</span>
   <span id="musicLabel">Play Music</span>
 </button>
-  <script src="script.js"></script>
+
+<!-- MAIN WEBSITE JAVASCRIPT -->
+
+<script src="./script.js"></script>
+
+<!-- INDEPENDENT MUSIC PLAYER JAVASCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const music = document.getElementById("weddingMusic");
+  const button = document.getElementById("musicToggle");
+  const icon = document.getElementById("musicIcon");
+  const label = document.getElementById("musicLabel");
+
+  if (!music || !button) {
+    console.error("Music player elements not found.");
+    return;
+  }
+
+  music.volume = 0.4;
+
+  button.addEventListener("click", async function () {
+
+    if (music.paused) {
+
+      try {
+
+        await music.play();
+
+        icon.textContent = "♫";
+        label.textContent = "Pause Music";
+        button.classList.add("playing");
+
+      } catch (error) {
+
+        console.error("Music playback error:", error);
+
+        label.textContent = "Tap to retry";
+
+      }
+
+    } else {
+
+      music.pause();
+
+      icon.textContent = "♫";
+      label.textContent = "Play Music";
+      button.classList.remove("playing");
+
+    }
+
+  });
+
+  music.addEventListener("error", function () {
+    console.error("Unable to load wedding music:", music.error);
+    label.textContent = "Music unavailable";
+  });
+
+});
+</script>
 
 </body>
 </html>

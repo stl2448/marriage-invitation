@@ -108,7 +108,12 @@ body {
   place-items: center;
   text-align: center;
   color: #f9edcf;
-  background: radial-gradient(ellipse at center, #85334a 0, #641b2b 48%, #42121f 100%);
+  background: radial-gradient(
+    ellipse at center,
+    #85334a 0,
+    #641b2b 48%,
+    #42121f 100%
+  );
 }
 
 .welcome:before {
@@ -332,7 +337,11 @@ body {
 
 /* PARROT ASTROLOGY SECTION */
 .astrology-section {
-  background: radial-gradient(circle at 50% 20%, #f8eacb, #e9d4aa);
+  background: radial-gradient(
+    circle at 50% 20%,
+    #f8eacb,
+    #e9d4aa
+  );
   text-align: center;
 }
 
@@ -509,7 +518,11 @@ body {
   top: 0;
   bottom: 0;
   width: 50%;
-  background: repeating-linear-gradient(90deg, #7d3b25 0 8px, #8f4c30 8px 12px);
+  background: repeating-linear-gradient(
+    90deg,
+    #7d3b25 0 8px,
+    #8f4c30 8px 12px
+  );
   border: 3px solid #d0a35d;
   display: grid;
   place-items: center;
@@ -680,7 +693,12 @@ footer {
   top: -35px;
   width: 12px;
   height: 18px;
-  background: radial-gradient(ellipse at 35% 30%, #ffe0e1, #d76c7b 70%, #a93d58);
+  background: radial-gradient(
+    ellipse at 35% 30%,
+    #ffe0e1,
+    #d76c7b 70%,
+    #a93d58
+  );
   border-radius: 80% 5% 80% 5%;
   opacity: .78;
   animation: petalFall linear infinite;
@@ -816,7 +834,9 @@ footer {
   .petal { display: none; }
 }
 
-/* SUBTLE IMAGE WATERMARKS — ORIGINAL DESIGN PRESERVED */
+/* ======================================================
+   INDIVIDUAL TRANSPARENT OUTLINE BACKGROUNDS
+   ====================================================== */
 .image-watermark {
   position: absolute;
   inset: 0;
@@ -825,27 +845,72 @@ footer {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: .075;
 }
 
-.vinayaka-watermark {
-  background-image: url("assets/vinayaka-background.png");
-  background-size: min(650px, 90%);
-  opacity: .26;
+/* Welcome: traditional seated Ganesha */
+.bg-welcome {
+  background-image: url("assets/bg-welcome-ganesha.png");
+  background-size: min(540px, 72%);
+  background-position: center 52%;
+  opacity: .25;
 }
 
-.jaimala-watermark {
-  background-image: url("assets/couple-watermark.png");
-  background-size: min(780px, 95%);
-  opacity: .18;
+/* Couple: traditional jaimala outline */
+.bg-couple {
+  background-image: url("assets/bg-couple-jaimala.png");
+  background-size: min(650px, 82%);
+  background-position: center 54%;
+  opacity: .20;
 }
 
-.chakra-watermark {
-  background-image: url("assets/chakra-background.png");
-  background-size: min(720px, 90%);
-  opacity: .26;
+/* Muhurtham: auspicious mandala, not a parrot */
+.bg-muhurtham {
+  background-image: url("assets/bg-muhurtham-mandala.png");
+  background-size: min(560px, 76%);
+  background-position: center 48%;
+  opacity: .22;
 }
-/* PARROT CARD DETAILS */
+
+/* Countdown: kalash and lotus outline */
+.bg-countdown {
+  background-image: url("assets/bg-countdown-lotus.png");
+  background-size: min(420px, 58%);
+  background-position: center 55%;
+  opacity: .19;
+}
+
+/* Children's invitation: temple doorway ornament */
+.bg-invite {
+  background-image: url("assets/bg-invite-door.png");
+  background-size: min(500px, 70%);
+  background-position: center 48%;
+  opacity: .17;
+}
+
+/* Families: symmetrical floral outline */
+.bg-families {
+  background-image: url("assets/bg-families-floral.png");
+  background-size: min(650px, 86%);
+  background-position: center 54%;
+  opacity: .20;
+}
+
+/* Keep section content above the transparent artwork. */
+.section > :not(.image-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .bg-welcome { background-size: min(390px, 88%); opacity: .20; }
+  .bg-couple { background-size: 94%; opacity: .17; }
+  .bg-muhurtham { background-size: 88%; opacity: .18; }
+  .bg-countdown { background-size: 78%; opacity: .15; }
+  .bg-invite { background-size: 88%; opacity: .14; }
+  .bg-families { background-size: 94%; opacity: .17; }
+}
+
+/* Parrot card detail panel can expand for selected card information. */
 .fortune-reveal.show { max-height: 520px; }
 .fortune-extra { white-space: pre-line; }
 .map-btn[hidden] { display: none; }
@@ -858,7 +923,7 @@ footer {
   text-decoration: underline;
 }
 
-/* CHILDREN IMAGE LAYERING */
+/* Children image comes forward when the traditional doors open. */
 .kids-full { z-index: 4; }
 .door-frame { z-index: 3; }
 
@@ -867,7 +932,7 @@ footer {
   transform: translateY(0) scale(1);
 }
 
-/* FLOATING MUSIC PLAYER */
+/* Floating music control */
 .music-player {
   position: fixed;
   right: 18px;
@@ -903,9 +968,5 @@ footer {
 
 @media (max-width: 760px) {
   .music-player { right: 10px; bottom: 10px; }
-
-  .music-player button {
-    padding: 9px 12px;
-    font-size: .75rem;
-  }
+  .music-player button { padding: 9px 12px; font-size: .75rem; }
 }

@@ -998,3 +998,16 @@ footer {
     padding: 0 !important;
   }
 }
+/* Move Vinayaka background image to the top */
+.bg-welcome {
+  background-position: center top !important;
+  background-size: min(540px, 72%) auto !important;
+  opacity: 0.25;
+}
+
+@media (max-width: 760px) {
+  .bg-welcome {
+    background-position: center top !important;
+    background-size: 95% auto !important;
+  }
+}

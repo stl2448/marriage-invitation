@@ -960,3 +960,46 @@ footer {
     margin-top: 12px;
   }
 }
+/* Welcome section spacing and visibility fix */
+.welcome {
+  min-height: unset !important;
+  height: auto !important;
+  padding: 30px 6% 35px !important;
+}
+
+.welcome-inner.reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.welcome .eyebrow {
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.welcome .temple-mark {
+  margin: 10px auto;
+}
+
+.welcome h1 {
+  margin: 12px 0 10px;
+}
+
+.welcome .intro {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .welcome {
+    min-height: unset !important;
+    padding: 25px 6% 35px !important;
+  }
+
+  .welcome-inner {
+    width: 100%;
+  }
+}

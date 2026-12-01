@@ -103,11 +103,16 @@ body {
 
 /* WELCOME SECTION */
 .welcome {
-  min-height: 690px;
-  display: grid;
-  place-items: center;
+  min-height: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
   text-align: center;
   color: #f9edcf;
+  padding: 12px 6% 18px !important;
+
   background: radial-gradient(
     ellipse at center,
     #85334a 0,
@@ -856,10 +861,17 @@ footer {
   opacity: .20;
 }
 
-/* Keep section content above the transparent artwork. */
-.section > :not(.image-watermark) {
+/* Keep section content above artwork without affecting mandalas */
+.section > :not(.image-watermark):not(.mandala) {
   position: relative;
   z-index: 1;
+}
+
+/* Keep decorative mandalas out of the normal layout flow */
+.section > .mandala {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
 }
 
 @media (max-width: 760px) {

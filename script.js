@@ -64,8 +64,6 @@ setText("brideName", WEDDING.brideName);
 setText("groomName", WEDDING.groomName);
 setText("brideParents", WEDDING.brideParents);
 setText("groomParents", WEDDING.groomParents);
-setText("brideFamilyHero", WEDDING.brideFamily);
-setText("groomFamilyHero", WEDDING.groomFamily);
 setText("brideFamilyNames", WEDDING.brideFamily);
 setText("groomFamilyNames", WEDDING.groomFamily);
 setText("bridePhone", WEDDING.bridePhone);

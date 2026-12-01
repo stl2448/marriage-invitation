@@ -1035,40 +1035,38 @@ footer {
     bottom: 5% !important;
   }
 }
-/* ======================================================
-   FINAL WELCOME INVITATION LAYOUT
-   Sri Rastu / Shubhamasthu + Vinayaka watermark frame
-   ====================================================== */
+/* ==========================================
+   WELCOME — FINAL COMPACT TRADITIONAL LAYOUT
+   ========================================== */
 
 .welcome {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
   min-height: 0 !important;
   height: auto !important;
-  padding: 16px 6% 12px !important;
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start !important;
+  padding: 12px 6% 18px !important;
   gap: 0 !important;
+  overflow: hidden;
 }
 
+/* Blessings at the two top corners */
 .welcome-traditional-header {
-  position: relative;
-  z-index: 3;
+  width: 100%;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  width: 100%;
-  max-width: 850px;
-  padding: 10px 24px 0 !important;
-  margin: 0 auto 8px !important;
+  padding: 12px 20px 0 !important;
+  margin: 0 0 8px !important;
   box-sizing: border-box;
+  position: relative;
+  z-index: 3;
 }
 
 .welcome-blessing {
-  display: block;
   width: 50%;
   color: #f3d58e;
-  font-family: 'Noto Serif Telugu', serif;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.6;
@@ -1083,54 +1081,60 @@ footer {
   text-align: right;
 }
 
+/* Editable text above Vinayaka */
 .welcome-top-note {
-  position: relative;
-  z-index: 3;
   width: 100%;
-  max-width: 850px;
-  margin: 0 auto 10px !important;
-  color: #f8e6bd;
   text-align: center;
-  font-family: 'Noto Serif Telugu', serif;
+  color: #f8e6bd;
   font-size: 1rem;
   line-height: 1.6;
+  margin: 0 0 10px !important;
+  position: relative;
+  z-index: 3;
 }
 
+/* Vinayaka frame */
 .welcome-vinayaka-frame {
-  position: relative;
-  z-index: 2;
   width: 100%;
   max-width: 460px;
-  height: 340px;
+  height: 310px;
+  padding: 5px;
   margin: 0 auto 5px !important;
-  padding: 6px;
   border: 2px solid var(--gold);
-  outline: 1px solid #d6b36d66;
-  outline-offset: 4px;
   border-radius: 10px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
 }
 
+/* Vinayaka watermark */
 .welcome-vinayaka-image {
   width: 100%;
   height: 100%;
-  background-image: url('assets/bg-welcome-ganesha.png');
+  background-image: url("assets/bg-welcome-ganesha.png");
   background-repeat: no-repeat;
-  background-position: center 55%;
+  background-position: center;
   background-size: contain;
-  opacity: .68;
+  opacity: 0.72;
 }
 
-.welcome-inner {
-  position: relative;
-  z-index: 3;
+/* Invitation content immediately below the frame */
+.welcome-inner,
+.welcome-inner.reveal {
   width: 100%;
   max-width: 850px;
   margin: 0 auto !important;
   padding: 0 !important;
+  position: relative;
+  z-index: 3;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  text-align: center;
 }
 
 .welcome-inner .eyebrow {
-  margin: 4px 0 !important;
+  margin: 3px 0 !important;
 }
 
 .welcome-inner .temple-mark {
@@ -1145,27 +1149,26 @@ footer {
   margin: 0 auto 12px !important;
 }
 
-/* Move decorative mandalas away from Vinayaka */
+/* Keep decorative flowers at the extreme edges */
 .welcome .mandala-one {
-  left: -205px !important;
+  left: -220px !important;
   right: auto !important;
-  top: 28% !important;
 }
 
 .welcome .mandala-two {
-  right: -205px !important;
+  right: -220px !important;
   left: auto !important;
-  bottom: 4% !important;
 }
 
+/* Mobile */
 @media (max-width: 760px) {
   .welcome {
-    padding: 12px 6% 10px !important;
+    padding: 10px 6% 15px !important;
   }
 
   .welcome-traditional-header {
-    padding: 10px 12px 0 !important;
-    margin-bottom: 7px !important;
+    padding: 10px 8px 0 !important;
+    margin-bottom: 6px !important;
   }
 
   .welcome-blessing {
@@ -1173,26 +1176,28 @@ footer {
   }
 
   .welcome-top-note {
-    font-size: .9rem;
-    margin-bottom: 8px !important;
+    font-size: .88rem;
+    margin-bottom: 7px !important;
   }
 
   .welcome-vinayaka-frame {
-    height: 290px;
-    max-width: 100%;
-    margin-bottom: 4px !important;
+    height: 275px;
+    margin-bottom: 3px !important;
   }
 
   .welcome-vinayaka-image {
-    background-position: center 55%;
-    opacity: .68;
+    opacity: 0.72;
+  }
+
+  .welcome-inner h1 {
+    font-size: 2rem;
   }
 
   .welcome .mandala-one {
-    left: -235px !important;
+    left: -245px !important;
   }
 
   .welcome .mandala-two {
-    right: -235px !important;
+    right: -245px !important;
   }
 }

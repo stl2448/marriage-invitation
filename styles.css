@@ -1075,3 +1075,51 @@ footer {
     right: -245px !important;
   }
 }
+/* FINAL FIX — FORCE WELCOME CONTENT TO START AT THE TOP */
+
+#welcome.welcome {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 10px 6% 18px !important;
+  margin: 0 !important;
+}
+
+/* Remove unwanted vertical spacing from the first elements */
+#welcome .welcome-traditional-header {
+  position: relative !important;
+  top: 0 !important;
+  margin: 0 0 8px !important;
+  padding: 5px 20px 0 !important;
+}
+
+#welcome .welcome-top-note {
+  position: relative !important;
+  margin: 0 0 8px !important;
+}
+
+#welcome .welcome-vinayaka-frame {
+  position: relative !important;
+  margin: 0 auto 5px !important;
+}
+
+#welcome .welcome-inner {
+  position: relative !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 760px) {
+  #welcome.welcome {
+    padding: 8px 6% 15px !important;
+  }
+
+  #welcome .welcome-traditional-header {
+    padding: 5px 8px 0 !important;
+  }
+}

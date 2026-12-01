@@ -438,3 +438,83 @@ $("copyInviteLink").addEventListener("click", async () => {
   }
 
 });
+// ============================================
+// WEDDING BACKGROUND MUSIC PLAYER
+// ============================================
+
+const weddingMusic = $("weddingMusic");
+const musicToggle = $("musicToggle");
+const musicIcon = $("musicIcon");
+const musicLabel = $("musicLabel");
+
+if (weddingMusic && musicToggle) {
+
+  // Start with music paused.
+  weddingMusic.volume = 0.35;
+
+  musicToggle.addEventListener("click", async () => {
+
+    if (weddingMusic.paused) {
+
+      try {
+
+        await weddingMusic.play();
+
+        musicToggle.classList.add("playing");
+
+        musicIcon.textContent = "♫";
+
+        musicLabel.textContent =
+          language === "te" ? "సంగీతం ఆపండి" : "Pause Music";
+
+        musicToggle.setAttribute("aria-pressed", "true");
+
+        musicToggle.setAttribute(
+          "aria-label",
+          "Pause wedding music"
+        );
+
+      } catch (error) {
+
+        console.error("Music playback failed:", error);
+
+        toast(
+          language === "te"
+            ? "సంగీతం ప్లే కాలేదు. MP3 ఫైల్‌ను తనిఖీ చేయండి."
+            : "Music could not play. Please check the MP3 file."
+        );
+
+      }
+
+    } else {
+
+      weddingMusic.pause();
+
+      musicToggle.classList.remove("playing");
+
+      musicIcon.textContent = "♫";
+
+      musicLabel.textContent =
+        language === "te" ? "సంగీతం వినండి" : "Play Music";
+
+      musicToggle.setAttribute("aria-pressed", "false");
+
+      musicToggle.setAttribute(
+        "aria-label",
+        "Play wedding music"
+      );
+
+    }
+
+  });
+
+  // Update the music button if playback ends or is interrupted.
+  weddingMusic.addEventListener("pause", () => {
+
+    musicToggle.classList.remove("playing");
+
+    musicToggle.setAttribute("aria-pressed", "false");
+
+  });
+
+}

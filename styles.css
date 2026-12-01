@@ -50,6 +50,7 @@ a { color: inherit; }
   outline: 1px solid rgba(174, 128, 51, .20);
   outline-offset: 5px;
   pointer-events: none;
+  z-index: 1;
 }
 
 .top-controls {
@@ -131,7 +132,8 @@ a { color: inherit; }
 
 .outline-btn:hover { background: #f4e6c8; }
 
-/* Flower petals */
+/* FLOWER PETALS */
+
 #petals {
   position: fixed;
   inset: 0;
@@ -156,19 +158,21 @@ a { color: inherit; }
   100% { transform: translate3d(90px,110vh,0) rotate(700deg); }
 }
 
-/* SECTION 1 */
+/* SECTION 1: VINAYAKA WELCOME BACKGROUND */
+
 .welcome-section {
   min-height: 100vh;
   color: #fff3d5;
   text-align: center;
   background:
-    radial-gradient(circle at center, #7e2b3d 0, #591626 52%, #350b17 100%);
+    linear-gradient(rgba(48, 5, 17, .35), rgba(48, 5, 17, .42)),
+    url("assets/vinayaka-background.png") center center / cover no-repeat;
   padding: 70px 7%;
 }
 
 .temple-frame {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(850px, 100%);
   min-height: 620px;
   padding: 65px 8% 45px;
@@ -176,8 +180,9 @@ a { color: inherit; }
   border-radius: 48% 48% 12px 12px / 19% 19% 12px 12px;
   outline: 1px solid #e6c77c88;
   outline-offset: 8px;
-  background: linear-gradient(180deg, #5d1727aa, #350b17bb);
+  background: rgba(53, 11, 23, .22);
   box-shadow: 0 0 55px #1d050b70, inset 0 0 35px #e6c77c18;
+  backdrop-filter: blur(1px);
 }
 
 .temple-top {
@@ -200,7 +205,6 @@ a { color: inherit; }
   color: #e6c77c;
   opacity: .09;
   pointer-events: none;
-  font-family: serif;
 }
 
 .blessing {
@@ -235,7 +239,8 @@ a { color: inherit; }
   letter-spacing: 15px;
 }
 
-/* SECTION 2 */
+/* SECTION 2: COUPLE */
+
 .couple-section {
   background: linear-gradient(145deg, #fff9ec, #f4e4c8);
 }
@@ -264,7 +269,7 @@ a { color: inherit; }
 
 .couple-grid {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
   gap: 18px;
@@ -273,7 +278,7 @@ a { color: inherit; }
 }
 
 .person-card {
-  background: #fffaf0eF;
+  background: #fffaf0ef;
   border: 2px solid var(--gold);
   outline: 1px solid #c49a50;
   outline-offset: 5px;
@@ -336,9 +341,12 @@ a { color: inherit; }
   font-size: 55px;
 }
 
-/* SECTION 3 */
+/* SECTION 3: CHAKRA AND VINAYAKA BACKGROUND */
+
 .astrology-section {
-  background: linear-gradient(145deg, #f7eddb, #ead4ad);
+  background:
+    linear-gradient(rgba(255, 248, 233, .34), rgba(255, 248, 233, .40)),
+    url("assets/chakra-background.png") center center / cover no-repeat;
 }
 
 .astrology-layout {
@@ -348,6 +356,7 @@ a { color: inherit; }
   gap: 30px;
   align-items: center;
   position: relative;
+  z-index: 2;
 }
 
 .parrot-art {
@@ -355,7 +364,14 @@ a { color: inherit; }
   text-align: center;
   filter: drop-shadow(0 10px 8px #543b1e30);
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.parrot-art img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  object-fit: contain;
 }
 
 .chakra-watermark {
@@ -374,7 +390,7 @@ a { color: inherit; }
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .fortune-card {
@@ -383,7 +399,7 @@ a { color: inherit; }
   border: 2px solid #bd9148;
   border-radius: 16px;
   color: var(--maroon);
-  background: linear-gradient(150deg, #fffaf0, #f1dfb9);
+  background: linear-gradient(150deg, #fffaf0f2, #f1dfb9f2);
   box-shadow: 0 8px 20px #5d331b1c;
   display: flex;
   flex-direction: column;
@@ -407,14 +423,14 @@ a { color: inherit; }
 
 .fortune-result {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(760px, 100%);
   min-height: 110px;
   margin-top: 30px;
   padding: 22px;
   border: 1px solid var(--gold);
   border-radius: 15px;
-  background: #fffaf0e8;
+  background: #fffaf0ed;
   box-shadow: var(--shadow);
   text-align: center;
   line-height: 2;
@@ -423,6 +439,7 @@ a { color: inherit; }
 
 .fortune-result h3 { color: var(--maroon); margin-top: 0; }
 .fortune-result a { color: #80551c; font-weight: 700; }
+
 .fortune-result button {
   border: 0;
   background: var(--maroon);
@@ -437,7 +454,8 @@ a { color: inherit; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* SECTION 4 */
+/* SECTION 4: COUNTDOWN */
+
 .countdown-section {
   color: #fff2d5;
   background: linear-gradient(135deg, #45101e, #791e32, #43101d);
@@ -452,7 +470,7 @@ a { color: inherit; }
   grid-template-columns: repeat(4, minmax(75px, 135px));
   gap: 16px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .time-box {
@@ -472,7 +490,8 @@ a { color: inherit; }
 .time-box span { font-size: 13px; }
 .countdown-message { margin-top: 25px; }
 
-/* SECTION 5 */
+/* SECTION 5: CHILDREN AND TEMPLE DOOR */
+
 .children-section {
   background: linear-gradient(140deg, #fff8e9, #f0dfbd);
   text-align: center;
@@ -502,8 +521,7 @@ a { color: inherit; }
   width: 50%;
   height: 100%;
   position: relative;
-  background:
-    radial-gradient(circle at center, #9c5c2b, #5b2c1c 75%);
+  background: radial-gradient(circle at center, #9c5c2b, #5b2c1c 75%);
   border: 4px solid #d6a65c;
   display: grid;
   place-items: center;
@@ -559,7 +577,6 @@ a { color: inherit; }
   transform: translateY(12px);
 }
 
-/* Open doors reveal the children in front */
 .door-scene.open .door-left { transform: rotateY(-110deg); }
 .door-scene.open .door-right { transform: rotateY(110deg); }
 .door-scene.open .children-art { z-index: 3; }
@@ -567,7 +584,8 @@ a { color: inherit; }
 .knock-btn { margin-top: 5px; }
 .children-message { color: var(--maroon); font-weight: 700; }
 
-/* SECTION 6 */
+/* SECTION 6: FAMILY INVITATION */
+
 .family-section {
   background: linear-gradient(145deg, #fff8e9, #ecd8b6);
 }
@@ -578,7 +596,7 @@ a { color: inherit; }
   gap: 25px;
   width: min(850px, 100%);
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .family-card {
@@ -601,7 +619,7 @@ a { color: inherit; }
   margin: 65px auto 30px;
   max-width: 750px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .final-message h2 { color: var(--maroon); }
@@ -618,7 +636,8 @@ a { color: inherit; }
 .copy-message { color: #47733b; font-weight: 700; }
 footer { color: #8b6129; text-align: center; margin-top: 30px; }
 
-/* Reveal animations */
+/* REVEAL ANIMATIONS */
+
 .section-heading, .person-card, .family-card, .countdown-grid {
   animation: fadeUp .8s ease both;
 }
@@ -628,29 +647,65 @@ footer { color: #8b6129; text-align: center; margin-top: 30px; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Mobile responsive */
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 760px) {
-  .section { padding: 75px 7%; min-height: auto; }
+  .section {
+    padding: 75px 7%;
+    min-height: auto;
+  }
+
   .welcome-section { min-height: 100vh; }
-  .temple-frame { padding: 55px 7% 35px; min-height: 590px; }
+
+  .temple-frame {
+    padding: 55px 7% 35px;
+    min-height: 590px;
+  }
+
   .welcome-message { font-size: 15px; }
+
   .couple-grid {
     grid-template-columns: 1fr;
     gap: 30px;
     max-width: 430px;
   }
+
   .couple-ampersand { font-size: 42px; }
+
   .person-card { border-radius: 150px 150px 18px 18px; }
-  .astrology-layout { grid-template-columns: 1fr; gap: 5px; }
+
+  .astrology-layout {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
   .parrot-art { font-size: 85px; }
+
+  .parrot-art img { max-width: 120px; }
+
   .fortune-cards { grid-template-columns: 1fr; }
+
   .fortune-card { min-height: 115px; }
+
   .chakra-watermark { font-size: 220px; }
-  .countdown-grid { grid-template-columns: repeat(2, minmax(90px, 130px)); }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(90px, 130px));
+  }
+
   .family-grid { grid-template-columns: 1fr; }
+
   .door-scene { height: 290px; }
-  .top-controls { top: 8px; right: 8px; }
-  .control-btn { padding: 8px 10px; font-size: 11px; }
+
+  .top-controls {
+    top: 8px;
+    right: 8px;
+  }
+
+  .control-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

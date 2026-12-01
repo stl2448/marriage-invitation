@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#641d25">
+  <meta name="description" content="A traditional Telugu wedding invitation">
+  <title>Wedding Invitation | శుభ వివాహ ఆహ్వానం</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="top-ornament" aria-hidden="true">❧ ❀ ❧</div>
+    <header class="hero" id="home">
+      <div class="temple-line" aria-hidden="true"></div>
+      <div class="blessing-mark" aria-label="Om">ॐ</div>
+      <p class="eyebrow" data-en="WITH THE BLESSINGS OF THE ALMIGHTY" data-te="భగవంతుని దివ్య ఆశీస్సులతో">WITH THE BLESSINGS OF THE ALMIGHTY</p>
+      <div class="ganesha" aria-hidden="true">ॐ</div>
+      <h1 data-en="Wedding Invitation" data-te="శుభ వివాహ ఆహ్వానం">Wedding Invitation</h1>
+      <p class="hero-sub" data-en="A celebration of love, family and togetherness" data-te="ప్రేమ, కుటుంబ అనుబంధం, ఆనందాల వేడుక">A celebration of love, family and togetherness</p>
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button class="language-btn active" data-language="en">English</button>
+        <button class="language-btn" data-language="te">తెలుగు</button>
+      </div>
+      <a class="scroll-cue" href="#welcome" data-en="Begin the invitation ↓" data-te="ఆహ్వానాన్ని వీక్షించండి ↓">Begin the invitation ↓</a>
+    </header>
+
+    <main>
+      <section class="intro section-card" id="welcome">
+        <div class="section-kicker">✦ ✦ ✦</div>
+        <h2 data-en="You are warmly invited" data-te="మీకు హృదయపూర్వక ఆహ్వానం">You are warmly invited</h2>
+        <p data-en="With the blessings of our elders and the grace of the divine, we request the pleasure of your company as we celebrate a beautiful new beginning." data-te="పెద్దల ఆశీస్సులతో, భగవంతుని కృపతో మా జీవితంలోని ఈ శుభారంభ వేడుకకు విచ్చేసి మీ ఆశీస్సులు అందించవలసిందిగా మనస్ఫూర్తిగా ఆహ్వానిస్తున్నాము.">With the blessings of our elders and the grace of the divine, we request the pleasure of your company as we celebrate a beautiful new beginning.</p>
+        <div class="names-lockup">
+          <span class="name" id="brideName">Bride's Name</span>
+          <span class="ampersand">♥</span>
+          <span class="name" id="groomName">Groom's Name</span>
+        </div>
+        <p class="family-line" id="familyLine">Together with our families</p>
+      </section>
+
+      <section class="door-section section-card" id="doorSection">
+        <div class="section-kicker">✦ A LITTLE SURPRISE ✦</div>
+        <h2 data-en="Someone is at the door…" data-te="తలుపు దగ్గర ఎవరో ఉన్నారు…">Someone is at the door…</h2>
+        <p class="section-hint" data-en="Tap the door to see who has come to invite you." data-te="ఎవరు వచ్చారో చూడటానికి తలుపును తాకండి.">Tap the door to see who has come to invite you.</p>
+        <div class="door-stage">
+          <div class="door-frame">
+            <div class="toran">🌿 🌼 🌿 🌼 🌿</div>
+            <button class="door" id="doorButton" aria-label="Knock and open the door">
+              <span class="door-panel panel-one"></span><span class="door-panel panel-two"></span>
+              <span class="door-knob">●</span>
+              <span class="door-knock">టక్ టక్!</span>
+            </button>
+            <div class="children" id="children" aria-live="polite">
+              <span class="child child-one">👧🏻</span><span class="child child-two">👦🏽</span><span class="child child-three">👧🏽</span>
+              <div class="children-caption" id="childrenCaption"> </div>
+            </div>
+          </div>
+        </div>
+        <p class="door-instruction" id="doorInstruction" data-en="Tap once to knock. Tap again to welcome our little hosts!" data-te="ఒకసారి తాకితే తలుపు తడతారు. మళ్లీ తాకితే చిన్నారులు ఆహ్వానిస్తారు!">Tap once to knock. Tap again to welcome our little hosts!</p>
+        <div class="spoken-message" id="spokenMessage" aria-live="polite"></div>
+        <button class="secondary-btn" id="replayChildren" hidden data-en="Hear the invitation again 🔊" data-te="ఆహ్వానాన్ని మళ్లీ వినండి 🔊">Hear the invitation again 🔊</button>
+      </section>
+
+      <section class="couple-section section-card" id="couple">
+        <div class="section-kicker">✦ THE COUPLE ✦</div>
+        <h2 data-en="Meet the happy couple" data-te="వధూవరుల పరిచయం">Meet the happy couple</h2>
+        <p data-en="A few favourite moments, gathered in one little album." data-te="మా మధురమైన జ్ఞాపకాల నుంచి కొన్ని అందమైన చిత్రాలు.">A few favourite moments, gathered in one little album.</p>
+        <div class="couple-cover" id="coupleCover">
+          <div class="photo-placeholder" id="coverPlaceholder"><span>♡</span><small data-en="Add your favourite couple photograph" data-te="మీకు ఇష్టమైన జంట ఫోటోను జోడించండి">Add your favourite couple photograph</small></div>
+          <img id="coverImage" alt="Bride and groom" hidden>
+        </div>
+        <label class="upload-label" for="coverUpload" data-en="＋ Add cover photo" data-te="＋ కవర్ ఫోటో జోడించండి">＋ Add cover photo</label>
+        <input class="file-input" id="coverUpload" type="file" accept="image/*">
+        <div class="gallery-toolbar">
+          <p data-en="Our little photo album" data-te="మా ఫోటో ఆల్బమ్">Our little photo album</p>
+          <label class="upload-label small" for="galleryUpload" data-en="＋ Add photos" data-te="＋ ఫోటోలు జోడించండి">＋ Add photos</label>
+          <input class="file-input" id="galleryUpload" type="file" accept="image/*" multiple>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-empty" data-en="Your uploaded pictures will appear here. Tap any picture to view it larger." data-te="మీరు జోడించిన ఫోటోలు ఇక్కడ కనిపిస్తాయి. పెద్దగా చూడటానికి ఫోటోను తాకండి.">Your uploaded pictures will appear here. Tap any picture to view it larger.</div>
+        </div>
+        <p class="privacy-note" data-en="Photos are kept in this browser on this device. Add them before sharing the invitation link; for a public gallery, use the hosting instructions in README." data-te="ఫోటోలు ఈ పరికరంలోని బ్రౌజర్‌లో నిల్వ ఉంటాయి. అందరికీ కనిపించే గ్యాలరీ కోసం README లోని సూచనలను చూడండి.">Photos are kept in this browser on this device. Add them before sharing the invitation link; for a public gallery, use the hosting instructions in README.</p>
+      </section>
+
+      <section class="interactive-section section-card">
+        <div class="section-kicker">✦ LITTLE MOMENTS OF MAGIC ✦</div>
+        <h2 data-en="Explore the invitation" data-te="ఆహ్వానంలోని విశేషాలు">Explore the invitation</h2>
+        <div class="interaction-grid">
+          <article class="interaction-card parrot-card">
+            <div class="parrot-art" aria-hidden="true"><span class="leaf">🌿</span><button id="parrotButton" class="parrot" aria-label="Tap the parrot">🦜</button><span class="sparkle">✧</span></div>
+            <h3 data-en="A message from our parrot" data-te="చిలుక తెచ్చిన శుభవార్త">A message from our parrot</h3>
+            <p data-en="Tap the parrot to discover the wedding date and venue." data-te="వివాహ తేదీ, వేదిక వివరాల కోసం చిలుకను తాకండి.">Tap the parrot to discover the wedding date and venue.</p>
+            <div class="reveal-panel" id="parrotReveal" hidden></div>
+          </article>
+          <article class="interaction-card bell-card">
+            <button id="bellButton" class="bell" aria-label="Ring the temple bell">🔔</button>
+            <h3 data-en="Ring in the blessings" data-te="మంగళ ఘంటానాదం">Ring in the blessings</h3>
+            <p data-en="Ring the bell for a traditional blessing and invitation." data-te="శుభాశీస్సుల సందేశం కోసం గంటను మోగించండి.">Ring the bell for a traditional blessing and invitation.</p>
+            <div class="reveal-panel" id="bellReveal" hidden></div>
+          </article>
+          <article class="interaction-card lotus-card">
+            <button id="lotusButton" class="lotus" aria-label="Bloom the lotus">🪷</button>
+            <h3 data-en="A blooming beginning" data-te="వికసించిన శుభారంభం">A blooming beginning</h3>
+            <p data-en="Tap the lotus to reveal the couple's names." data-te="వధూవరుల పేర్లను చూడటానికి తామర పువ్వును తాకండి.">Tap the lotus to reveal the couple's names.</p>
+            <div class="reveal-panel" id="lotusReveal" hidden></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="details-section section-card" id="details">
+        <div class="section-kicker">✦ SAVE THE DATE ✦</div>
+        <h2 data-en="The wedding celebration" data-te="వివాహ మహోత్సవం">The wedding celebration</h2>
+        <div class="details-emblem">❀</div>
+        <p class="detail-label" data-en="WEDDING DATE & MUHURTHAM" data-te="వివాహ తేదీ & ముహూర్తం">WEDDING DATE & MUHURTHAM</p>
+        <p class="detail-value" id="weddingDate">Please add wedding date</p>
+        <div class="detail-divider">❧</div>
+        <p class="detail-label" data-en="VENUE" data-te="వేదిక">VENUE</p>
+        <p class="detail-value" id="venueName">Please add venue name</p>
+        <p class="venue-address" id="venueAddress">Please add venue address</p>
+        <a class="primary-btn" id="mapLink" href="#" target="_blank" rel="noopener" data-en="Open location in Google Maps ↗" data-te="గూగుల్ మ్యాప్స్‌లో చూడండి ↗">Open location in Google Maps ↗</a>
+        <p class="blessing-line" data-en="Your presence and blessings are our greatest gift." data-te="మీ రాక, ఆశీస్సులే మాకు అమూల్యమైన కానుక.">Your presence and blessings are our greatest gift.</p>
+      </section>
+
+      <section class="closing-section">
+        <div class="closing-flower">❀</div>
+        <h2 data-en="We look forward to celebrating with you!" data-te="మీతో కలిసి ఈ ఆనందాన్ని పంచుకోవాలని ఎదురుచూస్తున్నాము!">We look forward to celebrating with you!</h2>
+        <p data-en="With love and warm regards,<br>Our families" data-te="ప్రేమాభిమానాలతో,<br>మా కుటుంబ సభ్యులు">With love and warm regards,<br>Our families</p>
+        <a href="#home" class="back-top" data-en="Back to beginning ↑" data-te="పైకి వెళ్లండి ↑">Back to beginning ↑</a>
+      </section>
+    </main>
+    <footer>Made with love • శుభమస్తు</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <img id="lightboxImage" alt="Couple gallery photo">
+    <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next photo">›</button>
+    <p id="lightboxCount"></p>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

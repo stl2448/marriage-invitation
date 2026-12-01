@@ -1,676 +1,443 @@
-
-/*
-  CUSTOMIZE YOUR WEDDING DETAILS HERE.
-  Replace the sample names, dates, venue, address and phone numbers.
-*/
+// ======================================================
+// EDIT YOUR WEDDING DETAILS IN THIS OBJECT
+// ======================================================
 
 const WEDDING = {
-  bride: "Bride's Name",
-  groom: "Groom's Name",
+  brideName: "[Bride's name]",
+  groomName: "[Groom's name]",
+  brideParents: "[Bride's parents' names]",
+  groomParents: "[Groom's parents' names]",
+  brideFamily: "[Bride's family names]",
+  groomFamily: "[Groom's family names]",
+  bridePhone: "+91 00000 00000",
+  groomPhone: "+91 00000 00000",
 
-  brideInfo: "Education • Profession • Native place",
-  groomInfo: "Education • Profession • Native place",
+  // Use YYYY-MM-DDTHH:MM:SS+05:30
+  dateISO: "2027-02-14T10:00:00+05:30",
+  dateDisplayTe: "[వివాహ తేదీ & ముహూర్తం]",
+  dateDisplayEn: "[Wedding date & auspicious time]",
+  muhurthamTimeTe: "[ముహూర్తం సమయం]",
+  muhurthamTimeEn: "[Muhurtham time]",
 
-  brideParents: "Bride's parents",
-  groomParents: "Groom's parents",
+  venue: "[వేదిక పేరు]",
+  address: "[పూర్తి చిరునామా]",
+  mapLink: "",
 
-  brideFamily: "Bride's family names",
-  groomFamily: "Groom's family names",
-
-  bridePhone: "+919876543210",
-  groomPhone: "+919876543211",
-
-  family: "మా కుటుంబ సభ్యుల తరఫున సాదర ఆహ్వానం",
-
-  date: "Sunday, 18 January 2027",
-  dateISO: "2027-01-18T10:30:00",
-  muhurtham: "10:30 AM",
-
-  reception: "17 January 2027, 7:00 PM",
-  dressCode: "Traditional Indian attire",
-  specialNote: "Your presence and blessings are our greatest gift.",
-
-  venue: "Sri Lakshmi Venkateswara Function Hall",
-  address: "Add full venue address, city, Telangana, India",
-  mapQuery: "Sri Lakshmi Venkateswara Function Hall, Hyderabad, Telangana, India"
+  // Add these details when applicable. They are shown in card 3.
+  receptionDateTimeTe: "[రిసెప్షన్ తేదీ & సమయం]",
+  receptionDateTimeEn: "[Reception date & time]",
+  specialNoteTe: "మీ రాకే మాకు ఆనందం… మీ ఆశీస్సులే మా బలం",
+  specialNoteEn: "Your presence is our joy; your blessings are our treasure"
 };
 
-const TEXT = {
-  en: {
-    child: "Come, come! Please join our wedding celebration!\nOur dear sister and brother are getting married.\nDo come and bless the happy couple!\nYour presence will make our day special.",
 
-    childHint: "Our little hosts are waiting to welcome you!",
-    doorClosed: "Tap the doors to let our little hosts welcome you.",
-    doorOpen: "Our little hosts are here to welcome you!",
+// ======================================================
+// HELPERS
+// ======================================================
 
-    dateTitle: "Wedding Muhurtham",
-    venueTitle: "Wedding Venue",
-    moreTitle: "Other Important Details",
+const $ = (id) => document.getElementById(id);
 
-    selectCard: "Choose a card to reveal its message.",
-    copied: "Copied successfully!",
-    copyFailed: "Unable to copy. Please copy the address manually."
-  },
-
-  te: {
-    child: "రండి రండి! మా పెళ్లి వేడుకకు రండి!\nమా అక్కయ్య, అన్నయ్యల పెళ్లి పండుగకు\nమీరందరూ తప్పకుండా విచ్చేయాలి!\nవధూవరులను ఆశీర్వదించి మా ఆనందాన్ని రెట్టింపు చేయండి!",
-
-    childHint: "మిమ్మల్ని ఆహ్వానించడానికి మా చిన్నారులు వచ్చేశారు!",
-    doorClosed: "చిన్నారుల ఆహ్వానం వినడానికి ఆలయ ద్వారాలను తాకండి.",
-    doorOpen: "మిమ్మల్ని ఆహ్వానించడానికి మా చిన్నారులు వచ్చేశారు!",
-
-    dateTitle: "వివాహ శుభ ముహూర్తం",
-    venueTitle: "వివాహ వేదిక",
-    moreTitle: "ఇతర ముఖ్య వివరాలు",
-
-    selectCard: "శుభవార్త తెలుసుకోవడానికి ఒక కార్డును ఎంచుకోండి.",
-    copied: "కాపీ చేయబడింది!",
-    copyFailed: "కాపీ చేయలేకపోయాము. చిరునామాను స్వయంగా కాపీ చేయండి."
-  }
+const setText = (id, value) => {
+  const el = $(id);
+  if (el) el.textContent = value;
 };
+
+const mapUrl = () => WEDDING.mapLink ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${WEDDING.venue}, ${WEDDING.address}`)}`;
+
+function toast(message) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  window.setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+
+// ======================================================
+// DISPLAY WEDDING DETAILS
+// ======================================================
+
+setText("brideName", WEDDING.brideName);
+setText("groomName", WEDDING.groomName);
+setText("brideParents", WEDDING.brideParents);
+setText("groomParents", WEDDING.groomParents);
+setText("brideFamilyHero", WEDDING.brideFamily);
+setText("groomFamilyHero", WEDDING.groomFamily);
+setText("brideFamilyNames", WEDDING.brideFamily);
+setText("groomFamilyNames", WEDDING.groomFamily);
+setText("bridePhone", WEDDING.bridePhone);
+setText("groomPhone", WEDDING.groomPhone);
+
+if ($("bridePhoneLink")) {
+  $("bridePhoneLink").href = "tel:" + WEDDING.bridePhone.replace(/[^\d+]/g, "");
+}
+
+if ($("groomPhoneLink")) {
+  $("groomPhoneLink").href = "tel:" + WEDDING.groomPhone.replace(/[^\d+]/g, "");
+}
+
+setText("fortuneVenue", `${WEDDING.venue} — ${WEDDING.address}`);
+
+
+// ======================================================
+// LANGUAGE SWITCHING — DEFAULT TELUGU
+// ======================================================
 
 let language = "te";
-let doorOpened = false;
-let galleryItems = [];
-let activePhoto = 0;
-let activeFortune = null;
+let selectedAstroCard = null;
 
-const $ = id => document.getElementById(id);
+function updateLanguage(nextLanguage) {
+  language = nextLanguage;
+  document.documentElement.lang = language;
 
-const safe = value => String(value).replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[c]));
-
-
-/* Apply wedding details to the page */
-
-function applyWeddingDetails() {
-  $("brideName").textContent = WEDDING.bride;
-  $("groomName").textContent = WEDDING.groom;
-
-  $("brideFullName").textContent = WEDDING.bride;
-  $("groomFullName").textContent = WEDDING.groom;
-
-  $("brideInfo").textContent = WEDDING.brideInfo;
-  $("groomInfo").textContent = WEDDING.groomInfo;
-
-  $("brideParents").textContent = WEDDING.brideParents;
-  $("groomParents").textContent = WEDDING.groomParents;
-
-  $("brideFamily").textContent = WEDDING.brideFamily;
-  $("groomFamily").textContent = WEDDING.groomFamily;
-
-  $("bridePhoneLink").textContent = WEDDING.bridePhone;
-  $("bridePhoneLink").href =
-    "tel:" + WEDDING.bridePhone.replace(/[^\d+]/g, "");
-
-  $("groomPhoneLink").textContent = WEDDING.groomPhone;
-  $("groomPhoneLink").href =
-    "tel:" + WEDDING.groomPhone.replace(/[^\d+]/g, "");
-
-  $("familyLine").textContent = WEDDING.family;
-
-  $("mapLink").href =
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(WEDDING.mapQuery || WEDDING.address);
-}
-
-applyWeddingDetails();
-
-
-/* Language switching */
-
-function setLanguage(next) {
-  language = next;
-  document.documentElement.lang = next;
-
-  document.querySelectorAll("[data-en][data-te]").forEach(el => {
-    const value = el.dataset[next];
-
-    if (value !== undefined) {
-      el.innerHTML = value;
-    }
+  document.querySelectorAll("[data-te][data-en]").forEach(el => {
+    const value = el.dataset[language];
+    if (value !== undefined) el.textContent = value;
   });
 
-  document.querySelectorAll(".language-btn").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.language === next
-    );
-  });
-
-  if (doorOpened) {
-    $("kidsMessage").textContent = TEXT[language].child;
+  if ($("languageToggle")) {
+    $("languageToggle").textContent = language === "te" ? "English" : "తెలుగు";
   }
 
-  $("doorHint").textContent = doorOpened
-    ? TEXT[language].childHint
-    : TEXT[language].doorClosed;
+  setText(
+    "countdownDateLabel",
+    language === "te" ? WEDDING.dateDisplayTe : WEDDING.dateDisplayEn
+  );
 
-  if (activeFortune) {
-    showFortune(activeFortune);
-  }
-
-  updateCountdown();
-}
-
-document.querySelectorAll(".language-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    setLanguage(btn.dataset.language);
-  });
-});
-
-
-/* Toast notification */
-
-function showToast(message) {
-  const toast = $("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(showToast.timer);
-
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-
-
-/* Falling flower petals */
-
-for (let i = 0; i < 22; i++) {
-  const petal = document.createElement("span");
-
-  petal.className = "petal";
-  petal.style.left = Math.random() * 100 + "%";
-  petal.style.animationDuration =
-    (10 + Math.random() * 13) + "s";
-  petal.style.animationDelay =
-    (-Math.random() * 20) + "s";
-  petal.style.opacity =
-    (0.3 + Math.random() * 0.45).toString();
-
-  $("petals").appendChild(petal);
-}
-
-
-/* Scroll reveal animation */
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(section => {
-  revealObserver.observe(section);
-});
-
-
-/* Children and temple doors */
-
-function openChildrenInvitation() {
-  if (doorOpened) return;
-
-  doorOpened = true;
-
-  $("doorScene").classList.add("open");
-  $("kidsMessage").textContent = TEXT[language].child;
-  $("doorHint").textContent = TEXT[language].childHint;
-  $("replayKids").hidden = false;
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-
-    const utterance =
-      new SpeechSynthesisUtterance(TEXT[language].child);
-
-    utterance.lang =
-      language === "te" ? "te-IN" : "en-IN";
-
-    utterance.rate =
-      language === "te" ? 0.84 : 0.92;
-
-    window.speechSynthesis.speak(utterance);
+  if (selectedAstroCard !== null) {
+    showAstroDetails(selectedAstroCard);
   }
 }
 
-$("doorButton").addEventListener(
-  "click",
-  openChildrenInvitation
-);
-
-$("doorButtonRight").addEventListener(
-  "click",
-  openChildrenInvitation
-);
-
-$("replayKids").addEventListener("click", () => {
-  if ("speechSynthesis" in window) {
-    const utterance =
-      new SpeechSynthesisUtterance(TEXT[language].child);
-
-    utterance.lang =
-      language === "te" ? "te-IN" : "en-IN";
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  }
-});
-
-
-/* Parrot astrology cards
-   Only one card is open at a time.
-*/
-
-const fortuneOptions =
-  document.querySelectorAll(".fortune-option");
-
-function showFortune(type) {
-  activeFortune = type;
-
-  fortuneOptions.forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.fortune === type
-    );
+if ($("languageToggle")) {
+  $("languageToggle").addEventListener("click", () => {
+    updateLanguage(language === "te" ? "en" : "te");
   });
+}
 
-  const result = $("fortuneResult");
-  let content = "";
+setText("fortuneDate", WEDDING.dateDisplayTe);
+setText("countdownDateLabel", WEDDING.dateDisplayTe);
 
-  if (type === "date") {
-    content = `
-      <h3>🌸 ${TEXT[language].dateTitle}</h3>
-      <p>
-        <strong>${language === "te" ? "వివాహ తేదీ" : "Wedding Date"}:</strong>
-        ${safe(WEDDING.date)}
-      </p>
-      <p>
-        <strong>${language === "te" ? "ముహూర్త సమయం" : "Muhurtham"}:</strong>
-        ${safe(WEDDING.muhurtham)}
-      </p>
-    `;
+
+// ======================================================
+// FALLING FLOWER PETALS
+// ======================================================
+
+const petalLayer = $("petalLayer");
+
+if (petalLayer) {
+  for (let i = 0; i < 28; i++) {
+    const petal = document.createElement("i");
+    petal.className = "petal";
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.animationDuration = `${9 + Math.random() * 13}s`;
+    petal.style.animationDelay = `${-Math.random() * 20}s`;
+    petal.style.opacity = `${0.35 + Math.random() * 0.5}`;
+    petal.style.transform = `scale(${0.55 + Math.random() * 0.9})`;
+    petalLayer.appendChild(petal);
   }
+}
 
-  else if (type === "venue") {
-    content = `
-      <h3>🪷 ${TEXT[language].venueTitle}</h3>
-      <p><strong>${safe(WEDDING.venue)}</strong></p>
-      <p>${safe(WEDDING.address)}</p>
 
-      <button type="button" id="copyAddress">
-        ${language === "te" ? "చిరునామా కాపీ చేయండి" : "Copy address"}
-      </button>
+// ======================================================
+// SCROLL REVEAL
+// ======================================================
 
-      <a
-        href="${"https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(WEDDING.mapQuery || WEDDING.address)}"
-        target="_blank"
-        rel="noopener"
-      >
-        ${language === "te"
-          ? "Google Maps మార్గం చూడండి ↗"
-          : "Get Google Maps directions ↗"}
-      </a>
-    `;
-  }
-
-  else {
-    content = `
-      <h3>🪔 ${TEXT[language].moreTitle}</h3>
-
-      <p>
-        <strong>${language === "te" ? "రిసెప్షన్" : "Reception"}:</strong>
-        ${safe(WEDDING.reception)}
-      </p>
-
-      <p>
-        <strong>${language === "te" ? "దుస్తుల సూచన" : "Dress code"}:</strong>
-        ${safe(WEDDING.dressCode)}
-      </p>
-
-      <p>
-        <strong>${language === "te" ? "ప్రత్యేక సమాచారం" : "Special note"}:</strong>
-        ${safe(WEDDING.specialNote)}
-      </p>
-
-      <p>
-        <strong>${language === "te" ? "సంప్రదించండి" : "Contact"}:</strong>
-        ${safe(WEDDING.groomPhone)}
-      </p>
-    `;
-  }
-
-  result.innerHTML = content;
-
-  const copyButton = $("copyAddress");
-
-  if (copyButton) {
-    copyButton.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(WEDDING.address);
-        showToast(TEXT[language].copied);
-      } catch {
-        showToast(TEXT[language].copyFailed);
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
       }
     });
-  }
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => {
+    revealObserver.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => {
+    el.classList.add("visible");
+  });
 }
 
-fortuneOptions.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const type = btn.dataset.fortune;
 
-    if (activeFortune === type) {
-      activeFortune = null;
+// ======================================================
+// WEDDING COUNTDOWN
+// ======================================================
 
-      fortuneOptions.forEach(option => {
-        option.classList.remove("active");
-      });
-
-      $("fortuneResult").innerHTML =
-        `<p>${TEXT[language].selectCard}</p>`;
-    } else {
-      showFortune(type);
-    }
-  });
-});
-
-
-/* Wedding countdown */
+const target = new Date(WEDDING.dateISO).getTime();
 
 function updateCountdown() {
-  const target = new Date(WEDDING.dateISO).getTime();
-  const remaining = target - Date.now();
-
   if (!Number.isFinite(target)) return;
 
-  if (remaining <= 0) {
-    ["days","hours","minutes","seconds"].forEach(id => {
-      $(id).textContent = "00";
+  const diff = target - Date.now();
+
+  if (diff <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      setText(id, "00");
     });
-
-    $("countdownMessage").textContent =
-      language === "te"
-        ? "శుభ వివాహ వేడుక ప్రారంభమైంది!"
-        : "The wedding celebration has begun!";
-
     return;
   }
 
-  $("days").textContent =
-    Math.floor(remaining / 86400000);
-
-  $("hours").textContent =
-    String(Math.floor(remaining / 3600000) % 24).padStart(2,"0");
-
-  $("minutes").textContent =
-    String(Math.floor(remaining / 60000) % 60).padStart(2,"0");
-
-  $("seconds").textContent =
-    String(Math.floor(remaining / 1000) % 60).padStart(2,"0");
-
-  $("countdownMessage").textContent =
-    language === "te"
-      ? "ఆనంద క్షణాల కోసం కౌంట్‌డౌన్…"
-      : "Counting down to our special day…";
+  setText("days", String(Math.floor(diff / 86400000)).padStart(2, "0"));
+  setText("hours", String(Math.floor(diff % 86400000 / 3600000)).padStart(2, "0"));
+  setText("minutes", String(Math.floor(diff % 3600000 / 60000)).padStart(2, "0"));
+  setText("seconds", String(Math.floor(diff % 60000 / 1000)).padStart(2, "0"));
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
+window.setInterval(updateCountdown, 1000);
 
 
-/* Photo gallery
-   Uploaded photos are stored only in this browser.
-*/
+// ======================================================
+// PARROT ASTROLOGY CARDS — EACH CARD HAS DIFFERENT DETAILS
+// ======================================================
 
-const STORAGE_KEY = "teluguWeddingGallery_v2";
+const astroSection = $("muhurtham");
 
-function compressImage(file, maxWidth = 1200, quality = .8) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+if (astroSection && "IntersectionObserver" in window) {
+  const astroObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll(".astro-card").forEach((card, i) => {
+          window.setTimeout(() => card.classList.add("ready"), i * 160);
+        });
 
-    reader.onerror = reject;
+        astroObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
 
-    reader.onload = () => {
-      const img = new Image();
-
-      img.onload = () => {
-        const scale = Math.min(1, maxWidth / img.width);
-
-        const canvas = document.createElement("canvas");
-
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-
-        canvas.getContext("2d").drawImage(
-          img,
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
-
-        resolve(canvas.toDataURL("image/jpeg", quality));
-      };
-
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-
-    reader.readAsDataURL(file);
-  });
+  astroObserver.observe(astroSection);
 }
 
-function renderGallery() {
-  const grid = $("gallery");
+function showAstroDetails(cardIndex) {
+  const date = language === "te"
+    ? WEDDING.dateDisplayTe
+    : WEDDING.dateDisplayEn;
 
-  grid.innerHTML = "";
+  const time = language === "te"
+    ? WEDDING.muhurthamTimeTe
+    : WEDDING.muhurthamTimeEn;
 
-  if (!galleryItems.length) {
-    const p = document.createElement("p");
+  const reception = language === "te"
+    ? WEDDING.receptionDateTimeTe
+    : WEDDING.receptionDateTimeEn;
 
-    p.textContent =
+  const map = $("mapDirections");
+
+  if (cardIndex === 0) {
+    setText("fortuneDate", date);
+    setText("fortuneVenue", time);
+
+    setText(
+      "fortuneExtra",
       language === "te"
-        ? "వధూవరుల ఫోటోలు ఇక్కడ కనిపిస్తాయి."
-        : "Couple photographs will appear here.";
+        ? "వధూవరులను ఆశీర్వదించడానికి విచ్చేయండి."
+        : "Join us to bless the bride and groom."
+    );
 
-    grid.appendChild(p);
-    return;
+    if (map) map.hidden = true;
+
+  } else if (cardIndex === 1) {
+    setText("fortuneDate", WEDDING.venue);
+    setText("fortuneVenue", WEDDING.address);
+
+    setText(
+      "fortuneExtra",
+      language === "te"
+        ? "మీ సౌకర్యార్థం చిరునామాను కాపీ చేసుకోండి లేదా మ్యాప్‌లో చూడండి."
+        : "Copy the address or open the map for directions."
+    );
+
+    if (map) {
+      map.href = mapUrl();
+      map.hidden = false;
+      map.textContent = language === "te"
+        ? "Google Mapsలో దారి చూడండి"
+        : "Get directions on Google Maps";
+    }
+
+  } else {
+    setText(
+      "fortuneDate",
+      language === "te"
+        ? "రిసెప్షన్ & ప్రత్యేక సమాచారం"
+        : "Reception & Special Information"
+    );
+
+    setText("fortuneVenue", reception);
+
+    setText(
+      "fortuneExtra",
+      language === "te"
+        ? WEDDING.specialNoteTe
+        : WEDDING.specialNoteEn
+    );
+
+    if (map) map.hidden = true;
   }
 
-  galleryItems.forEach((src, index) => {
-    const img = document.createElement("img");
+  const reveal = $("fortuneReveal");
+  if (reveal) reveal.classList.add("show");
+}
 
-    img.src = src;
-    img.alt = `Couple memory ${index + 1}`;
-    img.loading = "lazy";
-
-    img.addEventListener("click", () => {
-      openLightbox(index);
+document.querySelectorAll(".astro-card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".astro-card").forEach(c => {
+      c.classList.remove("selected");
+      c.setAttribute("aria-pressed", "false");
     });
 
-    grid.appendChild(img);
+    card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
+
+    selectedAstroCard = Number(card.dataset.card);
+    showAstroDetails(selectedAstroCard);
+
+    if ($("fortuneReveal")) {
+      $("fortuneReveal").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+  });
+});
+
+
+// ======================================================
+// COPY WEDDING ADDRESS
+// ======================================================
+
+if ($("copyAddress")) {
+  $("copyAddress").addEventListener("click", async () => {
+    const text = `${WEDDING.venue}\n${WEDDING.address}`;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(language === "te" ? "చిరునామా కాపీ అయింది" : "Address copied");
+    } catch {
+      toast(language === "te" ? "కాపీ చేయలేకపోయాం" : "Could not copy address");
+    }
   });
 }
 
-$("galleryUpload").addEventListener("change", async event => {
-  const files = [...event.target.files]
-    .filter(file => file.type.startsWith("image/"));
 
-  for (const file of files) {
-    galleryItems.push(await compressImage(file));
-  }
+// ======================================================
+// CHILDREN INVITATION — OPEN DOORS AND REVEAL IMAGE
+// ======================================================
 
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(galleryItems)
-    );
+if ($("knockDoor")) {
+  $("knockDoor").addEventListener("click", () => {
+    const scene = document.querySelector(".door-scene");
 
-    renderGallery();
+    if (scene) scene.classList.add("open");
+    if ($("kidsMessage")) $("kidsMessage").classList.add("show");
 
-    showToast(
-      language === "te"
-        ? "ఫోటోలు జోడించబడ్డాయి."
-        : "Photos added on this browser."
-    );
-  } catch {
-    showToast(
-      language === "te"
-        ? "బ్రౌజర్ నిల్వ నిండిపోయింది. తక్కువ ఫోటోలు ఎంచుకోండి."
-        : "Browser storage is full. Please choose fewer photos."
-    );
-  }
+    $("knockDoor").textContent = language === "te"
+      ? "♥ స్వాగతం! ♥"
+      : "♥ Welcome! ♥";
 
-  event.target.value = "";
-});
-
-
-/* Gallery lightbox */
-
-function openLightbox(index) {
-  activePhoto = index;
-
-  $("lightboxImage").src = galleryItems[index];
-
-  $("lightboxCount").textContent =
-    `${index + 1} / ${galleryItems.length}`;
-
-  $("lightbox").hidden = false;
-  document.body.style.overflow = "hidden";
+    $("knockDoor").disabled = true;
+  });
 }
 
-function closeLightbox() {
-  $("lightbox").hidden = true;
-  document.body.style.overflow = "";
-}
 
-function movePhoto(direction) {
-  if (!galleryItems.length) return;
+// ======================================================
+// WHATSAPP INVITATION
+// ======================================================
 
-  activePhoto =
-    (activePhoto + direction + galleryItems.length) %
-    galleryItems.length;
+function inviteText() {
+  return `శుభ వివాహ ఆహ్వానం!
 
-  $("lightboxImage").src = galleryItems[activePhoto];
+${WEDDING.brideName} & ${WEDDING.groomName}
 
-  $("lightboxCount").textContent =
-    `${activePhoto + 1} / ${galleryItems.length}`;
-}
+${WEDDING.dateDisplayTe}
 
-$("lightboxClose").addEventListener("click", closeLightbox);
+${WEDDING.venue}
 
-$("lightbox").addEventListener("click", event => {
-  if (event.target === $("lightbox")) {
-    closeLightbox();
-  }
-});
+${WEDDING.address}
 
-$("prevPhoto").addEventListener("click", () => {
-  movePhoto(-1);
-});
+మీ రాకే మాకు ఆనందం.
 
-$("nextPhoto").addEventListener("click", () => {
-  movePhoto(1);
-});
-
-document.addEventListener("keydown", event => {
-  if ($("lightbox").hidden) return;
-
-  if (event.key === "Escape") closeLightbox();
-  if (event.key === "ArrowLeft") movePhoto(-1);
-  if (event.key === "ArrowRight") movePhoto(1);
-});
-
-try {
-  galleryItems = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "[]"
-  );
-
-  if (!Array.isArray(galleryItems)) {
-    galleryItems = [];
-  }
-} catch {
-  galleryItems = [];
-}
-
-renderGallery();
-
-
-/* WhatsApp sharing and copy invitation link */
-
-$("whatsappShare").addEventListener("click", () => {
-  const message = language === "te"
-    ? `శుభ వివాహ ఆహ్వానం 💐
-మా వివాహ వేడుకకు మీరు మరియు మీ కుటుంబ సభ్యులు విచ్చేసి ఆశీర్వదించండి.
-${location.href}`
-    : `Wedding Invitation 💐
-You and your family are warmly invited to celebrate with us.
 ${location.href}`;
+}
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(message),
-    "_blank",
-    "noopener"
-  );
-});
-
-$("copyLink").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(location.href);
-
-    $("shareStatus").textContent = TEXT[language].copied;
-  } catch {
-    $("shareStatus").textContent = location.href;
-  }
-});
+if ($("shareWhatsApp")) {
+  $("shareWhatsApp").addEventListener("click", () => {
+    const url = "https://wa.me/?text=" + encodeURIComponent(inviteText());
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+}
 
 
-/* Background music
-   Music starts only after the visitor taps the button.
-   There is only one click handler.
-*/
+// ======================================================
+// COPY INVITATION LINK
+// ======================================================
 
-const music = $("weddingMusic");
+if ($("copyInviteLink")) {
+  $("copyInviteLink").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast(language === "te" ? "ఆహ్వాన లింక్ కాపీ అయింది" : "Invitation link copied");
+    } catch {
+      toast(language === "te" ? "లింక్ కాపీ చేయలేకపోయాం" : "Could not copy link");
+    }
+  });
+}
+
+
+// ======================================================
+// BACKGROUND MUSIC — ONE CLICK HANDLER, NO AUTOPLAY
+// File required: assets/wedding-music.mp3
+// ======================================================
+
+const weddingMusic = $("weddingMusic");
 const musicToggle = $("musicToggle");
 
-function updateMusicLabel() {
-  $("musicLabel").textContent = music.paused
-    ? (language === "te" ? "సంగీతం వినండి" : "Play Music")
-    : (language === "te" ? "సంగీతం ఆపండి" : "Pause Music");
-}
+if (weddingMusic && musicToggle) {
+  musicToggle.addEventListener("click", async () => {
+    if (weddingMusic.paused) {
+      try {
+        await weddingMusic.play();
 
-music.volume = 0.4;
+        musicToggle.classList.add("playing");
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute("aria-label", "Pause wedding music");
 
-musicToggle.addEventListener("click", async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      updateMusicLabel();
-    } catch (error) {
-      console.error("Music playback error:", error);
+        setText("musicIcon", "Ⅱ");
+        setText(
+          "musicLabel",
+          language === "te" ? "సంగీతం ఆపండి" : "Pause music"
+        );
 
-      showToast(
-        language === "te"
-          ? "సంగీతం ప్లే కాలేదు. MP3 ఫైల్‌ను తనిఖీ చేయండి."
-          : "Music could not play. Please check the MP3 file."
+      } catch (error) {
+        toast(language === "te"
+          ? "సంగీతం ప్లే కాలేదు. MP3 ఫైల్ assets ఫోల్డర్‌లో ఉందో చూడండి."
+          : "Music could not play. Check that the MP3 is in the assets folder.");
+      }
+
+    } else {
+      weddingMusic.pause();
+
+      musicToggle.classList.remove("playing");
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicToggle.setAttribute("aria-label", "Play wedding music");
+
+      setText("musicIcon", "♫");
+      setText(
+        "musicLabel",
+        language === "te" ? "సంగీతం ప్లే చేయండి" : "Play music"
       );
     }
-  } else {
-    music.pause();
-    updateMusicLabel();
-  }
-});
+  });
 
-music.addEventListener("play", updateMusicLabel);
-music.addEventListener("pause", updateMusicLabel);
+  weddingMusic.addEventListener("ended", () => {
+    musicToggle.classList.remove("playing");
+    musicToggle.setAttribute("aria-pressed", "false");
+    setText("musicIcon", "♫");
+  });
+}

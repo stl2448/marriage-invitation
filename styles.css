@@ -831,7 +831,7 @@ footer {
 .vinayaka-watermark {
   background-image: url("assets/vinayaka-background.png");
   background-size: min(650px, 90%);
-  opacity: .22;
+  opacity: .26;
 }
 
 .jaimala-watermark {
@@ -843,7 +843,7 @@ footer {
 .chakra-watermark {
   background-image: url("assets/chakra-background.png");
   background-size: min(720px, 90%);
-  opacity: .20;
+  opacity: .26;
 }
 /* PARROT CARD DETAILS */
 .fortune-reveal.show { max-height: 520px; }

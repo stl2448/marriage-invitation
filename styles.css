@@ -970,3 +970,36 @@ footer {
   .music-player { right: 10px; bottom: 10px; }
   .music-player button { padding: 9px 12px; font-size: .75rem; }
 }
+/* =========================================
+   WELCOME SECTION — REDUCE TOP EMPTY SPACE
+   Keeps the original design unchanged
+   ========================================= */
+
+.welcome {
+  min-height: 580px;
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.welcome-inner {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Mobile adjustment */
+@media (max-width: 760px) {
+  .welcome {
+    min-height: 0;
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .welcome h1 {
+    margin-top: 12px;
+  }
+
+  .family-floats {
+    margin-top: 22px;
+    margin-bottom: 22px;
+  }
+}

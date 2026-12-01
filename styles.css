@@ -1,717 +1,806 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Cinzel:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  --maroon: #5b1422;
-  --deep-maroon: #350b17;
-  --wine: #791e32;
-  --gold: #c69b48;
-  --light-gold: #f0d99e;
-  --cream: #fff8e9;
-  --dark: #3e2522;
-  --shadow: 0 14px 40px rgba(54, 15, 22, .13);
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 25px;
-}
-
-body {
-  margin: 0;
-  color: var(--dark);
-  background: var(--cream);
-  font-family: "Noto Sans Telugu", serif;
-  overflow-x: hidden;
-}
-
-button, a { font: inherit; }
-button { cursor: pointer; }
-a { color: inherit; }
-
-.section {
-  position: relative;
-  min-height: 80vh;
-  padding: 90px 6%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(174, 128, 51, .45);
-  outline: 1px solid rgba(174, 128, 51, .20);
-  outline-offset: 5px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.top-controls {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 1000;
-  display: flex;
-  gap: 8px;
-}
-
-.control-btn {
-  border: 1px solid var(--light-gold);
-  background: var(--deep-maroon);
-  color: #fff5dc;
-  border-radius: 30px;
-  padding: 9px 14px;
-  font-size: 12px;
-  box-shadow: 0 5px 15px #0002;
-}
-
-.control-btn:hover { background: var(--wine); }
-
-.section-heading {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 40px;
-  position: relative;
-  z-index: 2;
-}
-
-.section-heading h2 {
-  font-size: clamp(28px, 5vw, 43px);
-  color: var(--maroon);
-  margin: 8px 0;
-}
-
-.section-heading p { line-height: 1.9; }
-
-.eyebrow {
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 0;
-}
-
-.ornament {
-  color: var(--gold);
-  letter-spacing: 8px;
-  margin: 18px 0;
-  font-size: 23px;
-}
-
-.gold-btn, .outline-btn {
-  display: inline-block;
-  border-radius: 30px;
-  padding: 13px 24px;
-  text-decoration: none;
-  border: 1px solid var(--gold);
-  transition: .25s ease;
-  font-weight: 600;
-}
-
-.gold-btn {
-  background: linear-gradient(135deg, #e6c477, #b17a2c);
-  color: #351018;
-  box-shadow: 0 7px 18px #7c4b1828;
-}
-
-.gold-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px #7c4b1840;
-}
-
-.outline-btn {
-  color: var(--maroon);
-  background: transparent;
-}
-
-.outline-btn:hover { background: #f4e6c8; }
-
-/* FLOWER PETALS */
-
-#petals {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  overflow: hidden;
-}
-
-.petal {
-  position: absolute;
-  top: -30px;
-  width: 12px;
-  height: 17px;
-  background: radial-gradient(ellipse at 35% 30%, #fff0c9, #e9a2a4 65%, #c56b76);
-  border-radius: 80% 10% 80% 10%;
-  opacity: .8;
-  animation: petalFall linear infinite;
-}
-
-@keyframes petalFall {
-  0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
-  100% { transform: translate3d(90px,110vh,0) rotate(700deg); }
-}
-
-/* SECTION 1: VINAYAKA WELCOME BACKGROUND */
-
-.welcome-section {
-  min-height: 100vh;
-  color: #fff3d5;
-  text-align: center;
-  background:
-    linear-gradient(rgba(48, 5, 17, .35), rgba(48, 5, 17, .42)),
-    url("assets/vinayaka-background.png") center center / cover no-repeat;
-  padding: 70px 7%;
-}
-
-.temple-frame {
-  position: relative;
-  z-index: 2;
-  width: min(850px, 100%);
-  min-height: 620px;
-  padding: 65px 8% 45px;
-  border: 3px double var(--gold);
-  border-radius: 48% 48% 12px 12px / 19% 19% 12px 12px;
-  outline: 1px solid #e6c77c88;
-  outline-offset: 8px;
-  background: rgba(53, 11, 23, .22);
-  box-shadow: 0 0 55px #1d050b70, inset 0 0 35px #e6c77c18;
-  backdrop-filter: blur(1px);
-}
-
-.temple-top {
-  display: flex;
-  justify-content: space-around;
-  color: var(--light-gold);
-  font-size: 27px;
-}
-
-.temple-om { font-size: 40px; }
-.kalash { font-size: 45px; margin: 10px; }
-.garland { color: #f5d487; font-size: 23px; letter-spacing: 4px; }
-
-.ganesha-watermark {
-  position: absolute;
-  top: 34%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(150px, 30vw, 280px);
-  color: #e6c77c;
-  opacity: .09;
-  pointer-events: none;
-}
-
-.blessing {
-  color: var(--light-gold);
-  font-size: 20px;
-  font-weight: 700;
-  margin: 25px 0 10px;
-}
-
-.welcome-section .eyebrow { color: #f0d99e; }
-
-.welcome-section h1 {
-  font-size: clamp(34px, 7vw, 60px);
-  line-height: 1.5;
-  color: #ffe7ad;
-  text-shadow: 0 3px 15px #1b0509;
-  margin: 15px 0;
-  position: relative;
-}
-
-.welcome-message {
-  max-width: 650px;
-  margin: 20px auto 30px;
-  line-height: 2.1;
-  font-size: 17px;
-  position: relative;
-}
-
-.temple-bottom {
-  color: var(--gold);
-  margin-top: 35px;
-  letter-spacing: 15px;
-}
-
-/* SECTION 2: COUPLE */
-
-.couple-section {
-  background: linear-gradient(145deg, #fff9ec, #f4e4c8);
-}
-
-.couple-section::before {
-  border-radius: 25px;
-  border-style: double;
-  border-width: 4px;
-}
-
-.jaimala-watermark {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  opacity: .13;
-  z-index: 0;
-}
-
-.jaimala-watermark img {
-  width: min(700px, 90%);
-  max-height: 500px;
-  object-fit: contain;
-}
-
-.couple-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
-  gap: 18px;
-  width: min(1000px, 100%);
-  align-items: stretch;
-}
-
-.person-card {
-  background: #fffaf0ef;
-  border: 2px solid var(--gold);
-  outline: 1px solid #c49a50;
-  outline-offset: 5px;
-  border-radius: 170px 170px 18px 18px;
-  padding: 28px 22px;
-  text-align: center;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.groom-card { border-color: #9d6c37; }
-
-.portrait-frame {
-  width: 190px;
-  height: 220px;
-  border: 5px double var(--gold);
-  border-radius: 50%;
-  padding: 6px;
-  margin: 0 auto 20px;
-  overflow: hidden;
-  background: #f1e1c1;
-  position: relative;
-}
-
-.portrait-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.photo-placeholder {
-  display: none;
-  place-items: center;
-  height: 100%;
-  color: var(--maroon);
-  font-weight: 700;
-  line-height: 2;
-}
-
-.person-role { color: #9b6b2b; font-weight: 700; }
-.person-card h3 { color: var(--maroon); font-size: 21px; overflow-wrap: anywhere; }
-
-.person-details {
-  text-align: left;
-  border-top: 1px solid #e4d1a8;
-  padding-top: 12px;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.person-details p { margin: 7px 0; overflow-wrap: anywhere; }
-.person-details strong { color: var(--maroon); }
-
-.couple-ampersand {
-  align-self: center;
-  justify-self: center;
-  color: #a67830;
-  font-family: Georgia, serif;
-  font-size: 55px;
-}
-
-/* SECTION 3: CHAKRA AND VINAYAKA BACKGROUND */
-
-.astrology-section {
-  background:
-    linear-gradient(rgba(255, 248, 233, .34), rgba(255, 248, 233, .40)),
-    url("assets/chakra-background.png") center center / cover no-repeat;
-}
-
-.astrology-layout {
-  width: min(950px, 100%);
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 30px;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-}
-
-.parrot-art {
-  font-size: 120px;
-  text-align: center;
-  filter: drop-shadow(0 10px 8px #543b1e30);
-  position: relative;
-  z-index: 2;
-}
-
-.parrot-art img {
-  width: 100%;
-  max-width: 170px;
-  height: auto;
-  object-fit: contain;
-}
-
-.chakra-watermark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 300px;
-  color: #a77b36;
-  opacity: .09;
-  pointer-events: none;
-}
-
-.fortune-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  position: relative;
-  z-index: 2;
-}
-
-.fortune-card {
-  min-height: 170px;
-  padding: 18px 12px;
-  border: 2px solid #bd9148;
-  border-radius: 16px;
-  color: var(--maroon);
-  background: linear-gradient(150deg, #fffaf0f2, #f1dfb9f2);
-  box-shadow: 0 8px 20px #5d331b1c;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  transition: .3s;
-}
-
-.fortune-card:hover, .fortune-card.active {
-  transform: translateY(-7px);
-  box-shadow: 0 0 0 4px #d5ae5b35, 0 12px 24px #5d331b2c;
-  background: #fff4d9;
-}
-
-.fortune-card.active { border-color: #8c5b20; }
-
-.fortune-icon { font-size: 34px; }
-.fortune-card span:not(.fortune-icon) { font-weight: 700; }
-.fortune-card small { color: #7d603b; }
-
-.fortune-result {
-  position: relative;
-  z-index: 2;
-  width: min(760px, 100%);
-  min-height: 110px;
-  margin-top: 30px;
-  padding: 22px;
-  border: 1px solid var(--gold);
-  border-radius: 15px;
-  background: #fffaf0ed;
-  box-shadow: var(--shadow);
-  text-align: center;
-  line-height: 2;
-  animation: resultIn .35s ease;
-}
-
-.fortune-result h3 { color: var(--maroon); margin-top: 0; }
-.fortune-result a { color: #80551c; font-weight: 700; }
-
-.fortune-result button {
-  border: 0;
-  background: var(--maroon);
-  color: white;
-  border-radius: 20px;
-  padding: 8px 15px;
-  margin: 8px;
-}
-
-@keyframes resultIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* SECTION 4: COUNTDOWN */
-
-.countdown-section {
-  color: #fff2d5;
-  background: linear-gradient(135deg, #45101e, #791e32, #43101d);
-  text-align: center;
-}
-
-.countdown-section .section-heading h2 { color: #ffe5a7; }
-.countdown-section .eyebrow { color: #eac77b; }
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(75px, 135px));
-  gap: 16px;
-  position: relative;
-  z-index: 2;
-}
-
-.time-box {
-  padding: 22px 10px;
-  border: 1px solid var(--gold);
-  border-radius: 14px;
-  background: #fff1d51a;
-  box-shadow: inset 0 0 20px #f5d99b0c;
-}
-
-.time-box strong {
-  display: block;
-  color: #ffe2a0;
-  font: 600 clamp(30px, 5vw, 46px) Georgia, serif;
-}
-
-.time-box span { font-size: 13px; }
-.countdown-message { margin-top: 25px; }
-
-/* SECTION 5: CHILDREN AND TEMPLE DOOR */
-
-.children-section {
-  background: linear-gradient(140deg, #fff8e9, #f0dfbd);
-  text-align: center;
-}
-
-.door-scene {
-  width: min(560px, 95%);
-  height: 360px;
-  position: relative;
-  margin: 0 auto 25px;
-  perspective: 1200px;
-}
-
-.door-frame {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  border: 13px solid #8e5425;
-  outline: 4px double #d5ae5b;
-  background: #4c251a;
-  box-shadow: 0 12px 30px #3e1c1640;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.door-panel {
-  width: 50%;
-  height: 100%;
-  position: relative;
-  background: radial-gradient(circle at center, #9c5c2b, #5b2c1c 75%);
-  border: 4px solid #d6a65c;
-  display: grid;
-  place-items: center;
-  transition: transform 1.3s cubic-bezier(.2,.7,.2,1);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-
-.door-left {
-  transform-origin: left center;
-  border-right: 2px solid #e6c77c;
-}
-
-.door-right {
-  transform-origin: right center;
-  border-left: 2px solid #e6c77c;
-}
-
-.door-decoration {
-  color: #f2d18a;
-  font-size: 75px;
-}
-
-.door-handle {
-  position: absolute;
-  top: 52%;
-  width: 12px;
-  height: 12px;
-  background: #f4d17d;
-  border-radius: 50%;
-  box-shadow: 0 0 7px #f4d17d;
-}
-
-.door-left .door-handle { right: 12px; }
-.door-right .door-handle { left: 12px; }
-
-.children-art {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.children-art img {
-  width: 90%;
-  height: 95%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 7px 6px #0002);
-  transform: translateY(12px);
-}
-
-.door-scene.open .door-left { transform: rotateY(-110deg); }
-.door-scene.open .door-right { transform: rotateY(110deg); }
-.door-scene.open .children-art { z-index: 3; }
-
-.knock-btn { margin-top: 5px; }
-.children-message { color: var(--maroon); font-weight: 700; }
-
-/* SECTION 6: FAMILY INVITATION */
-
-.family-section {
-  background: linear-gradient(145deg, #fff8e9, #ecd8b6);
-}
-
-.family-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  width: min(850px, 100%);
-  position: relative;
-  z-index: 2;
-}
-
-.family-card {
-  text-align: center;
-  background: #fffaf0;
-  border: 2px solid var(--gold);
-  border-radius: 18px;
-  padding: 30px 20px;
-  box-shadow: var(--shadow);
-  line-height: 1.9;
-}
-
-.family-card h3 { color: var(--maroon); }
-.family-card h4 { color: #8b6129; }
-.family-card a { color: var(--maroon); font-weight: 700; }
-.family-icon { font-size: 35px; }
-
-.final-message {
-  text-align: center;
-  margin: 65px auto 30px;
-  max-width: 750px;
-  position: relative;
-  z-index: 2;
-}
-
-.final-message h2 { color: var(--maroon); }
-.final-message p { line-height: 2; }
-
-.share-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.copy-message { color: #47733b; font-weight: 700; }
-footer { color: #8b6129; text-align: center; margin-top: 30px; }
-
-/* REVEAL ANIMATIONS */
-
-.section-heading, .person-card, .family-card, .countdown-grid {
-  animation: fadeUp .8s ease both;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 760px) {
-  .section {
-    padding: 75px 7%;
-    min-height: auto;
+  --maroon:#641d25;
+  --deep:#3f1119;
+  --gold:#c79a4b;
+  --gold-light:#f0d99c;
+  --cream:#fff8e9;
+  --paper:#f8edd8;
+  --ink:#4b2b24;
+  --muted:#8d6d55;
+  --shadow:0 18px 50px rgba(65,28,20,.12);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#ead9bb;color:var(--ink);font-family:"DM Sans","Noto Serif Telugu",sans-serif}
+button,a{font:inherit}
+button{cursor:pointer}
+
+.shell{
+  max-width:1120px;
+  margin:0 auto;
+  background:var(--cream);
+  overflow:hidden;
+  box-shadow:0 0 70px rgba(47,20,15,.18);
+  min-height:100vh;
+}
+
+/* Falling flower petals */
+.ambient{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:20;
+}
+.petal{
+  position:absolute;
+  top:-25px;
+  width:12px;
+  height:17px;
+  border-radius:80% 10% 80% 10%;
+  background:radial-gradient(ellipse at 35% 30%,#fff0c9,#e9a2a4 65%,#c56b76);
+  opacity:.65;
+  animation:petalFall linear infinite;
+}
+@keyframes petalFall{
+  to{transform:translate3d(65px,110vh,0) rotate(680deg)}
+}
+
+/* Music */
+.music-dock{
+  position:fixed;
+  right:16px;
+  top:14px;
+  z-index:50;
+}
+.music-dock button{
+  border:1px solid var(--gold-light);
+  background:var(--deep);
+  color:#fff0d1;
+  border-radius:30px;
+  padding:10px 16px;
+  box-shadow:0 5px 18px #0002;
+  font-size:13px;
+}
+
+/* Original wedding welcome */
+.hero{
+  position:relative;
+  text-align:center;
+  padding:65px 22px 55px;
+  color:#fff4d9;
+  background:radial-gradient(ellipse at 50% 35%,#8a3940 0,#641d25 50%,#3f1119 100%);
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px solid rgba(226,190,115,.55);
+  pointer-events:none;
+}
+.hero:after{
+  inset:24px;
+  border:1px solid rgba(226,190,115,.2);
+}
+.arch-ornament{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:32px;
+  color:var(--gold-light);
+  font-size:28px;
+}
+.arch-ornament b{font-size:35px;font-weight:400}
+.temple-top{
+  margin:10px 0;
+  color:var(--gold-light);
+  letter-spacing:2px;
+  font-family:"Noto Serif Telugu",serif;
+}
+.eyebrow,.kicker{
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--gold-light);
+  font-weight:700;
+}
+
+/* Subtle Vinayaka watermark */
+.ganesha-watermark{
+  position:absolute;
+  inset:0;
+  background:url("assets/vinayaka-background.png") center/cover no-repeat;
+  opacity:.16;
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+.deity-seal{
+  margin:17px auto 10px;
+  width:76px;
+  height:76px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold-light);
+  font-family:serif;
+  font-size:43px;
+  box-shadow:0 0 0 7px rgba(199,154,75,.08);
+  position:relative;
+  z-index:2;
+}
+.hero h1{
+  font-family:"Playfair Display","Noto Serif Telugu",serif;
+  font-size:clamp(35px,7vw,65px);
+  font-weight:500;
+  margin:14px 0;
+  color:#f8e5b5;
+  position:relative;
+}
+.hero-sub{
+  font-family:"Noto Serif Telugu",serif;
+  color:#f0d9b5;
+  position:relative;
+}
+.language-switch{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin:27px auto 19px;
+  position:relative;
+}
+.language-btn{
+  border:1px solid var(--gold);
+  background:transparent;
+  color:#ffe9bb;
+  padding:10px 24px;
+  border-radius:30px;
+}
+.language-btn.active,.language-btn:hover{
+  background:var(--gold);
+  color:var(--deep);
+}
+.scroll-cue{
+  color:#f5dca8;
+  text-decoration:none;
+  font-size:13px;
+  position:relative;
+}
+.hero-bottom{
+  margin-top:30px;
+  color:var(--gold-light);
+  letter-spacing:8px;
+}
+
+main{padding:26px clamp(14px,4vw,48px) 0}
+
+.section-card{
+  position:relative;
+  text-align:center;
+  padding:44px clamp(16px,4vw,42px);
+  margin:0 auto 25px;
+  background:linear-gradient(145deg,#fffaf0,#f8edd8);
+  border:1px solid #e4c995;
+  box-shadow:var(--shadow);
+  max-width:920px;
+  overflow:hidden;
+}
+.section-card:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(190,143,69,.25);
+  pointer-events:none;
+}
+.section-card>*{position:relative;z-index:1}
+.ornament-heading{
+  color:#b68a45;
+  letter-spacing:8px;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.kicker{color:#a77a35;margin-bottom:12px}
+.section-card h2,.closing h2{
+  font-family:"Noto Serif Telugu","Playfair Display",serif;
+  font-size:clamp(23px,4vw,34px);
+  font-weight:600;
+  color:var(--maroon);
+  margin:8px 0 13px;
+}
+.intro-copy{
+  line-height:1.85;
+  max-width:680px;
+  margin:0 auto;
+  color:#765746;
+}
+
+/* Bride and groom */
+.couple-names{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:24px;
+  margin:28px 0 24px;
+}
+.couple-names>div{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.name{
+  font-family:"Playfair Display","Noto Serif Telugu",serif;
+  font-size:clamp(25px,5vw,40px);
+  color:var(--maroon);
+}
+.couple-names small{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#a77a35;
+}
+.couple-names i{
+  color:#b68a45;
+  font-size:24px;
+  font-style:normal;
+}
+
+/* Subtle Jaimala watermark */
+.jaimala-watermark{
+  position:absolute;
+  inset:25% 10% 15%;
+  background:url("assets/couple-watermark.png") center/contain no-repeat;
+  opacity:.10;
+  pointer-events:none;
+  z-index:0!important;
+}
+.portrait-grid{
+  display:grid;
+  grid-template-columns:1fr 50px 1fr;
+  gap:12px;
+  align-items:center;
+  max-width:720px;
+  margin:20px auto 28px;
+}
+.portrait-card{
+  background:#fffaf0e8;
+  border:1px solid #dfc48f;
+  border-radius:150px 150px 12px 12px;
+  padding:20px 15px;
+  box-shadow:0 8px 25px #5a2b1b12;
+}
+.portrait-frame{
+  width:155px;
+  height:175px;
+  margin:0 auto 14px;
+  border:5px double #d5b578;
+  border-radius:50%;
+  padding:5px;
+  background:#ead9bb;
+  overflow:hidden;
+}
+.portrait-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+.photo-fallback{
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:#98713e;
+  font-family:"Noto Serif Telugu",serif;
+}
+.portrait-card h3{
+  font-family:"Noto Serif Telugu",serif;
+  color:var(--maroon);
+  font-size:17px;
+  margin:8px 0;
+}
+.portrait-card p{
+  font-size:12px;
+  line-height:1.7;
+  color:#80654e;
+  margin:5px 0;
+}
+.portrait-card .parents-line{color:#9b795e}
+.portrait-heart{color:#b68a45;font-size:25px}
+
+/* Photo gallery */
+.gallery-tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:720px;
+  margin:30px auto 12px;
+  color:var(--maroon);
+  font-family:"Noto Serif Telugu",serif;
+  font-weight:600;
+}
+.gallery-tools label{
+  display:inline-block;
+  padding:8px 13px;
+  border:1px dashed #b58a48;
+  border-radius:25px;
+  color:var(--maroon);
+  font:13px "DM Sans","Noto Serif Telugu",sans-serif;
+  cursor:pointer;
+}
+.gallery-tools label:hover{background:#f0dfbd}
+#galleryUpload{display:none}
+.gallery{
+  max-width:720px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.gallery img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border:4px solid #fff;
+  border-radius:8px;
+  box-shadow:0 4px 12px #50301d22;
+  cursor:pointer;
+  transition:transform .25s;
+}
+.gallery img:hover{transform:scale(1.025)}
+.gallery p{
+  grid-column:1/-1;
+  border:1px dashed #c9a66d;
+  padding:20px;
+  color:#987b5c;
+  font-size:13px;
+}
+.hint{font-size:11px!important;color:#9a8069!important;margin-top:15px!important}
+
+/* Children's temple door */
+.door-section{background:linear-gradient(145deg,#fffaf0,#f8edd8)}
+.grand-door-scene{
+  max-width:540px;
+  margin:25px auto 10px;
+  height:350px;
+  position:relative;
+  display:grid;
+  place-items:end center;
+}
+.door-canopy{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:5;
+  color:#a77a35;
+  font-family:"Noto Serif Telugu",serif;
+  letter-spacing:2px;
+}
+.temple-door{
+  position:absolute;
+  bottom:0;
+  width:min(100%,390px);
+  height:300px;
+  background:#e5c99b;
+  border:12px solid #704327;
+  border-bottom-width:18px;
+  border-radius:170px 170px 4px 4px;
+  box-shadow:inset 0 0 0 4px #c89b58,0 14px 28px #70432735;
+  z-index:3;
+  perspective:900px;
+}
+.door-leaf{
+  position:absolute;
+  top:20px;
+  bottom:0;
+  width:50%;
+  border:3px solid #c18c50;
+  background:linear-gradient(90deg,#713d28,#9a5c35 48%,#6c3825);
+  color:#f4cf78;
+  transition:transform 1.15s cubic-bezier(.2,.75,.2,1);
+  z-index:3;
+}
+.door-leaf.left{left:0;transform-origin:left center}
+.door-leaf.right{right:0;transform-origin:right center}
+.door-carving{
+  font-size:23px;
+  line-height:1.65;
+  color:#f0d99c;
+}
+.door-ring{
+  position:absolute;
+  top:52%;
+  font-size:18px;
+  color:#f4cf78;
+}
+.door-leaf.left .door-ring{right:12px}
+.door-leaf.right .door-ring{left:12px}
+
+.kids-peek{
+  position:absolute;
+  bottom:0;
+  z-index:2;
+  width:270px;
+  height:105px;
+  overflow:hidden;
+  opacity:1;
+  transition:opacity .4s;
+}
+.kids-peek img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:top;
+}
+.kids-reveal{
+  position:absolute;
+  bottom:0;
+  z-index:1;
+  width:min(100%,390px);
+  height:285px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  opacity:0;
+  transform:translateY(25px);
+  transition:all .8s;
+  pointer-events:none;
+}
+.kids-reveal img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 6px 5px #4b2b2433);
+}
+.grand-door-scene.open .door-leaf.left{transform:rotateY(-105deg)}
+.grand-door-scene.open .door-leaf.right{transform:rotateY(105deg)}
+.grand-door-scene.open .kids-peek{opacity:0}
+.grand-door-scene.open .kids-reveal{
+  opacity:1;
+  transform:translateY(0);
+  z-index:4;
+}
+.door-hint{font-size:13px;color:#977653}
+.kids-message{
+  max-width:620px;
+  margin:15px auto 0;
+  color:var(--maroon);
+  font-family:"Noto Serif Telugu",serif;
+  line-height:2;
+  font-weight:600;
+  white-space:pre-line;
+}
+.outline-btn,.primary-btn,.secondary-btn{
+  display:inline-block;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  padding:11px 20px;
+  background:var(--maroon);
+  color:#fff1d0;
+  text-decoration:none;
+  margin:12px 5px 0;
+}
+.outline-btn,.secondary-btn{
+  background:transparent;
+  color:var(--maroon);
+}
+
+/* Parrot and chakra */
+.parrot-section{background:linear-gradient(145deg,#fffaf0,#f8edd8)}
+.chakra-watermark{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-size:clamp(190px,32vw,330px);
+  color:#b68a45;
+  opacity:.09;
+  pointer-events:none;
+  z-index:0!important;
+}
+.astrology-layout{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:20px;
+  align-items:center;
+  max-width:760px;
+  margin:25px auto 0;
+}
+.parrot-art{
+  height:145px;
+  display:grid;
+  place-items:center;
+  background:#f1e5c9;
+  border:1px solid #e7d2aa;
+  border-radius:50%;
+  padding:15px;
+  z-index:1;
+}
+.parrot-art img{width:100%;height:100%;object-fit:contain}
+.fortune-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.fortune-option{
+  min-height:135px;
+  border:1px solid #e7d2aa;
+  border-radius:12px;
+  background:#fff8e9;
+  color:var(--maroon);
+  padding:14px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:transform .25s,box-shadow .25s;
+}
+.fortune-option:hover,.fortune-option.active{
+  transform:translateY(-4px);
+  box-shadow:0 0 0 3px #c79a4b22,0 8px 20px #50301d18;
+  background:#fff3d7;
+}
+.fortune-option span{font-size:27px}
+.fortune-option b{
+  font-family:"Noto Serif Telugu",serif;
+  font-size:13px;
+}
+.fortune-option small{font-size:11px;color:#8d6d55}
+.fortune-result{
+  position:relative;
+  max-width:720px;
+  min-height:75px;
+  margin:20px auto 0;
+  padding:18px;
+  background:#f4e6c8;
+  border:1px solid #e7d2aa;
+  border-radius:10px;
+  color:var(--maroon);
+  font-family:"Noto Serif Telugu",serif;
+  font-size:13px;
+  line-height:1.9;
+  animation:fadeIn .35s ease;
+}
+.fortune-result h3{
+  margin:0 0 8px;
+  color:var(--maroon);
+  font-size:18px;
+}
+.fortune-result p{margin:5px 0}
+.fortune-result a{
+  color:#80551c;
+  font-weight:700;
+}
+.fortune-result button{
+  border:0;
+  border-radius:22px;
+  background:var(--maroon);
+  color:#fff1d0;
+  padding:8px 14px;
+  margin:6px;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Countdown */
+.countdown-section{
+  background:linear-gradient(145deg,#6a2029,#3f1119);
+  color:#fff0d1;
+  border-color:#c79a4b;
+}
+.countdown-section:before{border-color:#c79a4b66}
+.countdown-section h2{color:#f6dfad}
+.countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(65px,115px));
+  gap:12px;
+  justify-content:center;
+  margin:24px auto 10px;
+}
+.countdown-grid div{
+  padding:15px 8px;
+  border:1px solid #c79a4b;
+  border-radius:10px;
+  background:#fff1d51a;
+}
+.countdown-grid strong{
+  display:block;
+  color:#ffedc8;
+  font:600 clamp(26px,5vw,40px) Georgia,serif;
+}
+.countdown-grid span{font-size:12px;color:#f0d8b2}
+#countdownMessage{font-size:13px;color:#f0d8b2}
+
+/* Family section */
+.details-section{
+  background:linear-gradient(145deg,#6a2029,#3f1119);
+  color:#fff0d1;
+  border-color:#c79a4b;
+}
+.details-section:before{border-color:#c79a4b66}
+.details-section h2{color:#f6dfad}
+.details-section .kicker{color:var(--gold-light)}
+.family-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  max-width:700px;
+  margin:25px auto;
+}
+.family-grid article{
+  padding:18px;
+  border:1px solid #c79a4b;
+  border-radius:12px;
+  background:#fff1d510;
+  line-height:1.8;
+}
+.family-grid h3{
+  font-family:"Noto Serif Telugu",serif;
+  color:#f6dfad;
+  margin:0 0 8px;
+}
+.family-grid p,.family-grid a{
+  font-size:13px;
+  color:#f0d8b2;
+}
+.family-grid a{font-weight:700}
+.map-link{
+  display:inline-block;
+  color:#f6dfad;
+  margin:10px;
+}
+.share-status{font-size:12px;color:#f6dfad}
+
+/* Closing section */
+.closing{
+  text-align:center;
+  padding:45px 20px 55px;
+  background:#f4e7ce;
+}
+.closing-mandala{font-size:44px;color:#b98b45}
+.closing h2{
+  font-family:"Noto Serif Telugu",serif;
+  color:var(--maroon);
+  font-size:clamp(22px,4vw,32px);
+}
+.closing p{
+  font-family:"Noto Serif Telugu",serif;
+  line-height:2;
+}
+.closing a{
+  display:inline-block;
+  color:var(--maroon);
+  margin-top:15px;
+  font-size:13px;
+}
+footer{
+  text-align:center;
+  padding:18px;
+  background:var(--maroon);
+  color:#e8cb92;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+/* Photo lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:#170b0cef;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:55px;
+}
+.lightbox[hidden]{display:none}
+.lightbox img{
+  max-width:min(90vw,850px);
+  max-height:78vh;
+  object-fit:contain;
+  box-shadow:0 12px 45px #0008;
+}
+.lightbox-close,.lightbox-arrow{
+  position:absolute;
+  border:0;
+  background:#ffffff22;
+  color:white;
+  font-size:38px;
+  border-radius:50%;
+  width:48px;
+  height:48px;
+}
+.lightbox-close{right:20px;top:15px}
+.lightbox-arrow.prev{left:12px}
+.lightbox-arrow.next{right:12px}
+#lightboxCount{
+  position:absolute;
+  bottom:12px;
+  color:white;
+}
+
+/* Toast and reveal animations */
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#3f1119;
+  color:#fff2d5;
+  padding:10px 18px;
+  border-radius:30px;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:90;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Mobile responsive */
+@media(max-width:700px){
+  .hero{padding:55px 18px 42px}
+  .section-card{padding:34px 17px;margin-bottom:16px}
+
+  .portrait-grid{
+    grid-template-columns:1fr;
+    gap:12px;
+    max-width:360px;
   }
+  .portrait-heart{transform:rotate(90deg)}
+  .portrait-card{border-radius:125px 125px 12px 12px}
 
-  .welcome-section { min-height: 100vh; }
-
-  .temple-frame {
-    padding: 55px 7% 35px;
-    min-height: 590px;
+  .astrology-layout{
+    grid-template-columns:1fr;
+    gap:14px;
   }
-
-  .welcome-message { font-size: 15px; }
-
-  .couple-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    max-width: 430px;
+  .parrot-art{
+    width:115px;
+    height:115px;
+    margin:auto;
   }
+  .fortune-options{grid-template-columns:1fr}
+  .fortune-option{min-height:95px}
 
-  .couple-ampersand { font-size: 42px; }
-
-  .person-card { border-radius: 150px 150px 18px 18px; }
-
-  .astrology-layout {
-    grid-template-columns: 1fr;
-    gap: 5px;
+  .countdown-grid{
+    grid-template-columns:repeat(2,minmax(80px,115px));
   }
+  .family-grid{grid-template-columns:1fr}
 
-  .parrot-art { font-size: 85px; }
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery img{height:125px}
 
-  .parrot-art img { max-width: 120px; }
+  .grand-door-scene{height:320px}
+  .temple-door{height:270px}
+  .kids-reveal{height:260px}
 
-  .fortune-cards { grid-template-columns: 1fr; }
-
-  .fortune-card { min-height: 115px; }
-
-  .chakra-watermark { font-size: 220px; }
-
-  .countdown-grid {
-    grid-template-columns: repeat(2, minmax(90px, 130px));
-  }
-
-  .family-grid { grid-template-columns: 1fr; }
-
-  .door-scene { height: 290px; }
-
-  .top-controls {
-    top: 8px;
-    right: 8px;
-  }
-
-  .control-btn {
-    padding: 8px 10px;
-    font-size: 11px;
-  }
+  .music-dock{right:8px;top:8px}
+  .music-dock button{font-size:11px;padding:8px 11px}
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }

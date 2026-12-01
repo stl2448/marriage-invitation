@@ -1004,7 +1004,8 @@ footer {
   height: 310px;
   margin: 0 auto 5px !important;
   padding: 5px;
-  border: 2px solid var(--gold);
+  border: none !important;
+  outline: none !important;
   border-radius: 10px;
   box-sizing: border-box;
 }

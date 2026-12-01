@@ -950,3 +950,77 @@ footer {
     display: none;
   }
 }
+/* ===================================
+   FLOATING WEDDING MUSIC PLAYER
+=================================== */
+
+.music-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px 19px;
+
+  border: 2px solid #d6ad61;
+  border-radius: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #79263b,
+    #431421
+  );
+
+  color: #ffe7ac;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  box-shadow:
+    0 5px 20px #32101f55,
+    inset 0 0 8px #f5d58c22;
+
+  cursor: pointer;
+
+  transition: all .3s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px #32101f66;
+}
+
+#musicIcon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.music-toggle.playing #musicIcon {
+  animation: musicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@media(max-width:600px) {
+
+  .music-toggle {
+    right: 12px;
+    bottom: 14px;
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+}

@@ -960,46 +960,41 @@ footer {
     margin-top: 12px;
   }
 }
-/* Welcome section spacing and visibility fix */
+/* WELCOME SECTION — NO EXTRA SPACE */
+
 .welcome {
-  min-height: unset !important;
+  min-height: 0 !important;
   height: auto !important;
-  padding: 30px 6% 35px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid;
+  place-items: center;
 }
 
-.welcome-inner.reveal {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
+.welcome-inner {
   width: 100%;
   max-width: 850px;
-  margin: 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.welcome .eyebrow {
-  margin-top: 5px;
-  margin-bottom: 10px;
-}
-
-.welcome .temple-mark {
-  margin: 10px auto;
-}
-
-.welcome h1 {
-  margin: 12px 0 10px;
+.welcome .eyebrow,
+.welcome .temple-mark,
+.welcome h1,
+.welcome .intro {
+  margin-top: 0 !important;
 }
 
 .welcome .intro {
-  margin-bottom: 20px;
+  margin-bottom: 10px !important;
 }
 
 @media (max-width: 760px) {
   .welcome {
-    min-height: unset !important;
-    padding: 25px 6% 35px !important;
+    padding: 0 !important;
   }
 
   .welcome-inner {
-    width: 100%;
+    padding: 0 !important;
   }
 }

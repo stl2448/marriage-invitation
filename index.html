@@ -1,85 +1,235 @@
+
 <!doctype html>
 <html lang="te">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b101b">
 <title>శుభ వివాహ ఆహ్వానం | Wedding Invitation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><span>✿</span><span>❀</span><span>✧</span><span>❁</span><span>✿</span><span>❀</span></div>
-<div class="music-dock"><button id="musicToggle" aria-label="Play wedding music">♫ <span id="musicLabel">సంగీతం వినండి</span></button><audio id="weddingMusic" src="assets/wedding-music.mp3" loop preload="none"></audio></div>
+
+<div class="ambient" aria-hidden="true">
+<span>✿</span><span>❀</span><span>✧</span><span>❁</span><span>✿</span><span>❀</span>
+</div>
+
+<div class="music-dock">
+<button id="musicToggle" aria-label="Play wedding music">
+♫ <span id="musicLabel">సంగీతం వినండి</span>
+</button>
+<audio id="weddingMusic" src="assets/wedding-music.mp3" loop preload="none"></audio>
+</div>
+
 <div class="shell">
+
 <header class="hero" id="top">
   <div class="arch-ornament"><span>❧</span><b>ॐ</b><span>❧</span></div>
   <div class="temple-top">❖ శ్రీ గణేశాయ నమః ❖</div>
+
   <p class="eyebrow" data-en="WITH THE DIVINE BLESSINGS" data-te="భగవంతుని దివ్య ఆశీస్సులతో">భగవంతుని దివ్య ఆశీస్సులతో</p>
+
   <div class="deity-seal">ॐ</div>
+
   <h1 data-en="Wedding Invitation" data-te="శుభ వివాహ ఆహ్వానం">శుభ వివాహ ఆహ్వానం</h1>
+
   <p class="hero-sub" data-en="A sacred beginning • A lifetime of togetherness" data-te="ఒక పవిత్రమైన శుభారంభం • జీవితాంతం అనుబంధం">ఒక పవిత్రమైన శుభారంభం • జీవితాంతం అనుబంధం</p>
-  <div class="language-switch"><button data-language="te" class="active">తెలుగు</button><button data-language="en">English</button></div>
+
+  <div class="language-switch">
+    <button data-language="te" class="active">తెలుగు</button>
+    <button data-language="en">English</button>
+  </div>
+
   <a href="#couple" class="scroll-cue" data-en="Enter the celebration ↓" data-te="వేడుకలోకి ఆహ్వానం ↓">వేడుకలోకి ఆహ్వానం ↓</a>
+
   <div class="hero-bottom">❧ ❀ ❧ ❀ ❧</div>
 </header>
+
 <main>
+
+<!-- BRIDE AND GROOM SECTION -->
 <section class="section-card couple reveal" id="couple">
- <div class="ornament-heading">✥ ❀ ✥</div><p class="kicker" data-en="THE BRIDE & GROOM" data-te="వధూవరులు">వధూవరులు</p>
+
+ <div class="ornament-heading">✥ ❀ ✥</div>
+
+ <p class="kicker" data-en="THE BRIDE & GROOM" data-te="వధూవరులు">వధూవరులు</p>
+
  <h2 data-en="Two hearts, one beautiful journey" data-te="రెండు మనసులు… ఒక అందమైన ప్రయాణం">రెండు మనసులు… ఒక అందమైన ప్రయాణం</h2>
+
  <p class="intro-copy" data-en="With the blessings of our elders, we invite you to celebrate our new beginning." data-te="పెద్దల ఆశీస్సులతో మా జీవితంలోని నూతన అధ్యాయానికి మీ అందరినీ సాదరంగా ఆహ్వానిస్తున్నాము.">పెద్దల ఆశీస్సులతో మా జీవితంలోని నూతన అధ్యాయానికి మీ అందరినీ సాదరంగా ఆహ్వానిస్తున్నాము.</p>
- <div class="couple-names"><div><span class="name" id="brideName">వధువు పేరు</span><small data-en="THE BRIDE" data-te="వధువు">వధువు</small></div><i>♥</i><div><span class="name" id="groomName">వరుని పేరు</span><small data-en="THE GROOM" data-te="వరుడు">వరుడు</small></div></div>
- <div class="photo-frame"><img id="coverImage" src="assets/couple-cover-placeholder.svg" alt="Bride and groom photograph"></div>
- <div class="gallery-tools"><span data-en="Our memories" data-te="మా మధుర జ్ఞాపకాలు">మా మధుర జ్ఞాపకాలు</span><label for="galleryUpload" data-en="＋ Add photos" data-te="＋ ఫోటోలు జోడించండి">＋ ఫోటోలు జోడించండి</label><input id="galleryUpload" type="file" accept="image/*" multiple></div>
- <div class="gallery" id="gallery"><p data-en="Couple photographs will appear here." data-te="వధూవరుల ఫోటోలు ఇక్కడ కనిపిస్తాయి.">వధూవరుల ఫోటోలు ఇక్కడ కనిపిస్తాయి.</p></div>
+
+ <div class="couple-names">
+  <div>
+   <span class="name" id="brideName">వధువు పేరు</span>
+   <small data-en="THE BRIDE" data-te="వధువు">వధువు</small>
+  </div>
+
+  <i>♥</i>
+
+  <div>
+   <span class="name" id="groomName">వరుని పేరు</span>
+   <small data-en="THE GROOM" data-te="వరుడు">వరుడు</small>
+  </div>
+ </div>
+
+ <div class="photo-frame">
+  <img id="coverImage" src="assets/couple-cover-placeholder.svg" alt="Bride and groom photograph">
+ </div>
+
+ <div class="gallery-tools">
+  <span data-en="Our memories" data-te="మా మధుర జ్ఞాపకాలు">మా మధుర జ్ఞాపకాలు</span>
+  <label for="galleryUpload" data-en="＋ Add photos" data-te="＋ ఫోటోలు జోడించండి">＋ ఫోటోలు జోడించండి</label>
+  <input id="galleryUpload" type="file" accept="image/*" multiple>
+ </div>
+
+ <div class="gallery" id="gallery">
+  <p data-en="Couple photographs will appear here." data-te="వధూవరుల ఫోటోలు ఇక్కడ కనిపిస్తాయి.">వధూవరుల ఫోటోలు ఇక్కడ కనిపిస్తాయి.</p>
+ </div>
+
  <p class="hint" data-en="For a public gallery, add photographs to assets/gallery and follow README." data-te="అందరికీ కనిపించే ఫోటోల కోసం assets/gallery లో చిత్రాలను జోడించి README సూచనలు పాటించండి.">అందరికీ కనిపించే ఫోటోల కోసం assets/gallery లో చిత్రాలను జోడించి README సూచనలు పాటించండి.</p>
+
 </section>
 
+<!-- CHILDREN AND TEMPLE DOOR -->
 <section class="section-card door-section reveal" id="children">
- <div class="ornament-heading">✥ ❀ ✥</div><p class="kicker" data-en="A SPECIAL WELCOME" data-te="చిన్నారుల ప్రత్యేక ఆహ్వానం">చిన్నారుల ప్రత్యేక ఆహ్వానం</p>
+
+ <div class="ornament-heading">✥ ❀ ✥</div>
+
+ <p class="kicker" data-en="A SPECIAL WELCOME" data-te="చిన్నారుల ప్రత్యేక ఆహ్వానం">చిన్నారుల ప్రత్యేక ఆహ్వానం</p>
+
  <h2 data-en="A little knock at the door…" data-te="తలుపు దగ్గర చిన్నారి అలికిడి…">తలుపు దగ్గర చిన్నారి అలికిడి…</h2>
+
  <p class="intro-copy" data-en="Someone is peeking out. Shall we open the grand temple doors?" data-te="తలుపు వెనుక నుంచి చిన్నారులు తొంగి చూస్తున్నారు… తలుపు తెరుద్దామా?">తలుపు వెనుక నుంచి చిన్నారులు తొంగి చూస్తున్నారు… తలుపు తెరుద్దామా?</p>
+
  <div class="grand-door-scene">
-  <div class="peeking-kids"><span>👧🏻</span><span>👦🏽</span><span>👧🏽</span></div>
+
+  <div class="peeking-kids">
+   <span>👧🏻</span><span>👦🏽</span><span>👧🏽</span>
+  </div>
+
   <div class="door-canopy">❀ 🌿 మంగళ తోరణం 🌿 ❀</div>
+
   <div class="temple-door" id="templeDoor">
-   <button id="doorButton" class="door-leaf left" aria-label="Open the temple doors"><span class="door-carving">❀<br>॥<br>ॐ<br>॥<br>❀</span><b class="door-ring">◉</b></button>
-   <button id="doorButtonRight" class="door-leaf right" aria-label="Open the temple doors"><span class="door-carving">❀<br>॥<br>ॐ<br>॥<br>❀</span><b class="door-ring">◉</b></button>
+
+   <button id="doorButton" class="door-leaf left" aria-label="Open the temple doors">
+    <span class="door-carving">❀<br>॥<br>ॐ<br>॥<br>❀</span>
+    <b class="door-ring">◉</b>
+   </button>
+
+   <button id="doorButtonRight" class="door-leaf right" aria-label="Open the temple doors">
+    <span class="door-carving">❀<br>॥<br>ॐ<br>॥<br>❀</span>
+    <b class="door-ring">◉</b>
+   </button>
+
    <div class="door-gap"></div>
   </div>
-  <div class="kids-reveal" id="kidsReveal"><span>👧🏻</span><span>👦🏽</span><span>👧🏽</span></div>
- </div>
- <p class="door-hint" id="doorHint" data-en="Tap the grand doors to let our little hosts welcome you." data-te="చిన్నారుల ఆహ్వానం వినడానికి ఆలయ ద్వారాలను తాకండి.">చిన్నారుల ఆహ్వానం వినడానికి ఆలయ ద్వారాలను తాకండి.</p>
- <div class="kids-message" id="kidsMessage" aria-live="polite"></div>
- <button class="outline-btn" id="replayKids" hidden data-en="Read the invitation again" data-te="ఆహ్వానాన్ని మళ్లీ చదవండి">ఆహ్వానాన్ని మళ్లీ చదవండి</button>
-</section>
 
-<section class="section-card parrot-section reveal" id="parrot">
- <div class="ornament-heading">✥ ❀ ✥</div><p class="kicker" data-en="THE PARROT ASTROLOGER" data-te="చిలుక జ్యోతిష్య శుభవార్త">చిలుక జ్యోతిష్య శుభవార్త</p>
- <h2 data-en="A special message awaits…" data-te="చిలుక తెచ్చే శుభవార్త…">చిలుక తెచ్చే శుభవార్త…</h2>
- <p class="intro-copy" data-en="Open the ornate cage. Our parrot will choose an auspicious invitation card for you." data-te="పంజరపు తలుపు తెరవండి. మన చిలుక మీ కోసం ఒక శుభలేఖను ఎంచుకుంటుంది.">పంజరపు తలుపు తెరవండి. మన చిలుక మీ కోసం ఒక శుభలేఖను ఎంచుకుంటుంది.</p>
- <div class="astrology-stage">
-  <div class="cage-top">❀</div><div class="cage" id="cage">
-   <div class="cage-bars"></div>
-   <img class="parrot-bird" id="parrotBird" src="assets/parrot.svg" alt="Green parrot">
-   <button class="cage-door" id="cageButton" aria-label="Open parrot cage">♧</button>
-   <div class="cage-base">❖ ❖ ❖</div>
+  <div class="kids-reveal" id="kidsReveal">
+   <span>👧🏻</span><span>👦🏽</span><span>👧🏽</span>
   </div>
-  <div class="fortune-card" id="fortuneCard"><div class="card-seal">శుభం</div><p class="kicker" data-en="THE AUSPICIOUS DETAILS" data-te="శుభ ముహూర్త వివరాలు">శుభ ముహూర్త వివరాలు</p><h3 id="fortuneDate">వివాహ తేదీ</h3><div class="card-divider">❧ ❀ ❧</div><h3 id="fortuneVenue">వేదిక పేరు</h3><p id="fortuneAddress">వేదిక చిరునామా</p></div>
+
  </div>
- <p class="parrot-hint" id="parrotHint" data-en="Tap the cage latch to begin the parrot's prediction." data-te="చిలుక శుభలేఖను ఎంచుకోవడానికి పంజరపు గడియను తాకండి.">చిలుక శుభలేఖను ఎంచుకోవడానికి పంజరపు గడియను తాకండి.</p>
+
+ <p class="door-hint" id="doorHint" data-en="Tap the grand doors to let our little hosts welcome you." data-te="చిన్నారుల ఆహ్వానం వినడానికి ఆలయ ద్వారాలను తాకండి.">చిన్నారుల ఆహ్వానం వినడానికి ఆలయ ద్వారాలను తాకండి.</p>
+
+ <div class="kids-message" id="kidsMessage" aria-live="polite"></div>
+
+ <button class="outline-btn" id="replayKids" hidden data-en="Read the invitation again" data-te="ఆహ్వానాన్ని మళ్లీ చదవండి">ఆహ్వానాన్ని మళ్లీ చదవండి</button>
+
 </section>
 
-<section class="section-card details reveal" id="blessings">
- <div class="ornament-heading">✥ ❀ ✥</div><p class="kicker" data-en="WITH LOVE FROM OUR FAMILIES" data-te="కుటుంబ సభ్యుల ఆహ్వానం">కుటుంబ సభ్యుల ఆహ్వానం</p>
- <h2 data-en="Your presence is our blessing" data-te="మీ రాకే మాకు ఆశీర్వాదం">మీ రాకే మాకు ఆశీర్వాదం</h2>
- <p id="familyLine">మా కుటుంబ సభ్యుల తరఫున సాదర ఆహ్వానం</p>
- <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener" data-en="View venue on Google Maps ↗" data-te="వేదికను గూగుల్ మ్యాప్స్‌లో చూడండి ↗">వేదికను గూగుల్ మ్యాప్స్‌లో చూడండి ↗</a>
+<!-- PARROT ASTROLOGY -->
+<section class="section-card parrot-section reveal" id="parrot">
+
+ <div class="ornament-heading">✥ ❀ ✥</div>
+
+ <p class="kicker" data-en="THE PARROT ASTROLOGER" data-te="చిలుక జ్యోతిష్య శుభవార్త">చిలుక జ్యోతిష్య శుభవార్త</p>
+
+ <h2 data-en="A special message awaits…" data-te="చిలుక తెచ్చే శుభవార్త…">చిలుక తెచ్చే శుభవార్త…</h2>
+
+ <p class="intro-copy" data-en="Open the ornate cage. Our parrot will choose an auspicious invitation card for you." data-te="పంజరపు తలుపు తెరవండి. మన చిలుక మీ కోసం ఒక శుభలేఖను ఎంచుకుంటుంది.">పంజరపు తలుపు తెరవండి. మన చిలుక మీ కోసం ఒక శుభలేఖను ఎంచుకుంటుంది.</p>
+
+ <div class="astrology-stage">
+
+  <div class="cage-top">❀</div>
+
+  <div class="cage" id="cage">
+
+   <div class="cage-bars"></div>
+
+   <img class="parrot-bird" id="parrotBird" src="assets/parrot.svg" alt="Green parrot">
+
+   <button class="cage-door" id="cageButton" aria-label="Open parrot cage">♧</button>
+
+   <div class="cage-base">❖ ❖ ❖</div>
+
+  </div>
+
+  <div class="fortune-card" id="fortuneCard">
+
+   <div class="card-seal">శుభం</div>
+
+   <p class="kicker" data-en="THE AUSPICIOUS DETAILS" data-te="శుభ ముహూర్త వివరాలు">శుభ ముహూర్త వివరాలు</p>
+
+   <h3 id="fortuneDate">వివాహ తేదీ</h3>
+
+   <div class="card-divider">❧ ❀ ❧</div>
+
+   <h3 id="fortuneVenue">వేదిక పేరు</h3>
+
+   <p id="fortuneAddress">వేదిక చిరునామా</p>
+
+  </div>
+
+ </div>
+
+ <p class="parrot-hint" id="parrotHint" data-en="Tap the cage latch to begin the parrot's prediction." data-te="చిలుక శుభలేఖను ఎంచుకోవడానికి పంజరపు గడియను తాకండి.">చిలుక శుభలేఖను ఎంచుకోవడానికి పంజరపు గడియను తాకండి.</p>
+
 </section>
-<section class="closing reveal"><div class="closing-mandala">❀</div><h2 data-en="We await your gracious presence" data-te="మీ రాక కోసం ఆతృతగా ఎదురుచూస్తున్నాము">మీ రాక కోసం ఆతృతగా ఎదురుచూస్తున్నాము</h2><p data-en="With love and warm regards<br>Our families" data-te="ప్రేమాభిమానాలతో<br>మా కుటుంబ సభ్యులు">ప్రేమాభిమానాలతో<br>మా కుటుంబ సభ్యులు</p><a href="#top">↑</a></section>
+
+<!-- FAMILY BLESSINGS AND MAP -->
+<section class="section-card details reveal" id="blessings">
+
+ <div class="ornament-heading">✥ ❀ ✥</div>
+
+ <p class="kicker" data-en="WITH LOVE FROM OUR FAMILIES" data-te="కుటుంబ సభ్యుల ఆహ్వానం">కుటుంబ సభ్యుల ఆహ్వానం</p>
+
+ <h2 data-en="Your presence is our blessing" data-te="మీ రాకే మాకు ఆశీర్వాదం">మీ రాకే మాకు ఆశీర్వాదం</h2>
+
+ <p id="familyLine">మా కుటుంబ సభ్యుల తరఫున సాదర ఆహ్వానం</p>
+
+ <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener" data-en="View venue on Google Maps ↗" data-te="వేదికను గూగుల్ మ్యాప్స్‌లో చూడండి ↗">వేదికను గూగుల్ మ్యాప్స్‌లో చూడండి ↗</a>
+
+</section>
+
+<section class="closing reveal">
+
+ <div class="closing-mandala">❀</div>
+
+ <h2 data-en="We await your gracious presence" data-te="మీ రాక కోసం ఆతృతగా ఎదురుచూస్తున్నాము">మీ రాక కోసం ఆతృతగా ఎదురుచూస్తున్నాము</h2>
+
+ <p data-en="With love and warm regards<br>Our families" data-te="ప్రేమాభిమానాలతో<br>మా కుటుంబ సభ్యులు">ప్రేమాభిమానాలతో<br>మా కుటుంబ సభ్యులు</p>
+
+ <a href="#top">↑</a>
+
+</section>
+
 </main>
+
 <footer>శుభమస్తు • Made with love</footer>
+
 </div>
-<div class="lightbox" id="lightbox" hidden><button id="lightboxClose">×</button><button id="prevPhoto">‹</button><img id="lightboxImage" alt="Couple photograph"><button id="nextPhoto">›</button></div>
+
+<div class="lightbox" id="lightbox" hidden>
+ <button id="lightboxClose">×</button>
+ <button id="prevPhoto">‹</button>
+ <img id="lightboxImage" alt="Couple photograph">
+ <button id="nextPhoto">›</button>
+</div>
+
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>
